@@ -1,0 +1,278 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ *  ADAPT THIS FILE — 3 of 3
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * One entry per in-scope doc page with a demo, in the live Vue docs sidebar order
+ * (doc-snapshot/sidebar.txt). Clip names are CLT-vue-<NN>-<videoName>, NN from this order;
+ * they match assignment.json.
+ *
+ * Not registered (built routes stay in the app):
+ *  - Backend sidebar section (Runtime pages, Inspector) and Authentication: out of scope
+ *    (QA-RULES §9), `excluded` in assignment.json.
+ *  - Thread & History Lifecycle: Intelligence section (QA-RULES §9).
+ *  - Generative UI declarative/A2UI/Open Generative UI routes: not in the Vue sidebar.
+ *
+ * Quickstart's first tab is frontend/package.json: the @copilotkit/vue version every
+ * recording was made against.
+ */
+
+import { definePages } from '../core/types';
+
+export const PAGES = definePages([
+  {
+    "id": "quickstart",
+    "name": "Quickstart",
+    "videoName": "Quickstart",
+    "docPath": "",
+    "route": "quickstart",
+    "ideFile": "frontend/package.json",
+    "startLine": 13,
+    "endLine": 20,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/quickstart/Demo.vue",
+        "startLine": 14,
+        "endLine": 15
+      }
+    ],
+    "prompt": "Tell me in one sentence what this app can do.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "prebuilt-components",
+    "name": "Prebuilt Components",
+    "videoName": "PrebuiltComponents",
+    "docPath": "prebuilt-components",
+    "route": "prebuilt-components",
+    "ideFile": "frontend/src/pages/prebuilt-components/Demo.vue",
+    "startLine": 1,
+    "endLine": 14,
+    "extraTabs": [],
+    "prompt": "Write me a haiku about Vue.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "custom-look-and-feel-slots",
+    "name": "Slots",
+    "videoName": "Slots",
+    "docPath": "custom-look-and-feel/slots",
+    "route": "custom-look-and-feel/slots",
+    "ideFile": "frontend/src/pages/custom-look-and-feel/slots/Demo.vue",
+    "startLine": 42,
+    "endLine": 50,
+    "extraTabs": [],
+    "prompt": "Explain Vue slots in two sentences.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "custom-look-and-feel-headless-ui",
+    "name": "Fully Headless UI",
+    "videoName": "FullyHeadlessUI",
+    "docPath": "custom-look-and-feel/headless-ui",
+    "route": "custom-look-and-feel/headless-ui",
+    "ideFile": "frontend/src/pages/custom-look-and-feel/headless-ui/Demo.vue",
+    "startLine": 18,
+    "endLine": 22,
+    "extraTabs": [],
+    "prompt": "Hello! What are you?",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "programmatic-control",
+    "name": "Programmatic Control",
+    "videoName": "ProgrammaticControl",
+    "docPath": "programmatic-control",
+    "route": "programmatic-control",
+    "ideFile": "frontend/src/pages/programmatic-control/AgentTrigger.vue",
+    "startLine": 65,
+    "endLine": 66,
+    "extraTabs": [],
+    "prompt": "(button) Run agent",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "prebuilt-components-copilot-threads-drawer",
+    "name": "Threads Drawer",
+    "videoName": "ThreadsDrawer",
+    "docPath": "prebuilt-components/copilot-threads-drawer",
+    "route": "prebuilt-components/copilot-threads-drawer",
+    "ideFile": "frontend/src/pages/prebuilt-components/copilot-threads-drawer/Demo.vue",
+    "startLine": 32,
+    "endLine": 38,
+    "extraTabs": [],
+    "prompt": "Remember the word pineapple.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "headless-threads",
+    "name": "Headless Threads",
+    "videoName": "HeadlessThreads",
+    "docPath": "headless-threads",
+    "route": "headless-threads",
+    "ideFile": "frontend/src/pages/headless-threads/Demo.vue",
+    "startLine": 13,
+    "endLine": 18,
+    "extraTabs": [],
+    "prompt": "Send “My favourite colour is teal.”",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "frontend-tools",
+    "name": "Frontend Tools",
+    "videoName": "FrontendTools",
+    "docPath": "frontend-tools",
+    "route": "frontend-tools",
+    "ideFile": "frontend/src/pages/frontend-tools/DashboardAgent.vue",
+    "startLine": 14,
+    "endLine": 28,
+    "extraTabs": [],
+    "prompt": "Show me only sev1 incidents.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "generative-ui-tool-based",
+    "name": "Component as tool",
+    "videoName": "ComponentAsTool",
+    "docPath": "generative-ui/tool-based",
+    "route": "generative-ui/tool-based",
+    "ideFile": "frontend/src/pages/generative-ui/tool-based/AgentExperience.vue",
+    "startLine": 8,
+    "endLine": 17,
+    "extraTabs": [],
+    "prompt": "Show me the weather in Lisbon.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "generative-ui-tool-rendering",
+    "name": "Tool Rendering",
+    "videoName": "ToolRendering",
+    "docPath": "generative-ui/tool-rendering",
+    "route": "generative-ui/tool-rendering",
+    "ideFile": "frontend/src/pages/generative-ui/tool-rendering/AgentExperience.vue",
+    "startLine": 15,
+    "endLine": 20,
+    "extraTabs": [],
+    "prompt": "What's the weather in Tokyo?",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "generative-ui-state-rendering",
+    "name": "State Rendering",
+    "videoName": "StateRendering",
+    "docPath": "generative-ui/state-rendering",
+    "route": "generative-ui/state-rendering",
+    "ideFile": "frontend/src/pages/generative-ui/state-rendering/ResearchProgress.vue",
+    "startLine": 13,
+    "endLine": 18,
+    "extraTabs": [
+      {
+        "filePath": "backend/src/agents/state-rendering-backend.ts",
+        "startLine": 161,
+        "endLine": 179
+      }
+    ],
+    "prompt": "Write a short report on why Vue's reactivity model is useful.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "generative-ui-mcp-apps",
+    "name": "MCP Apps",
+    "videoName": "MCPApps",
+    "docPath": "generative-ui/mcp-apps",
+    "route": "generative-ui/mcp-apps",
+    "ideFile": "frontend/src/pages/generative-ui/mcp-apps/Demo.vue",
+    "startLine": 15,
+    "endLine": 17,
+    "extraTabs": [],
+    "prompt": "Draw a simple flowchart: Idea → Build → Ship on the whiteboard.",
+    "waitAfterPromptMs": 8000
+  },
+  {
+    "id": "shared-state",
+    "name": "Shared State",
+    "videoName": "SharedState",
+    "docPath": "shared-state",
+    "route": "shared-state",
+    "ideFile": "frontend/src/pages/shared-state/SharedWorkspace.vue",
+    "startLine": 16,
+    "endLine": 19,
+    "extraTabs": [],
+    "prompt": "Remember that I prefer TypeScript.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "shared-state-rendering-in-app",
+    "name": "Render agent state in your app",
+    "videoName": "RenderAgentStateInYourApp",
+    "docPath": "shared-state/rendering-in-app",
+    "route": "shared-state/rendering-in-app",
+    "ideFile": "frontend/src/pages/shared-state/rendering-in-app/Demo.vue",
+    "startLine": 1,
+    "endLine": 6,
+    "extraTabs": [],
+    "prompt": "Rename the project to “Vue launch” and add an item “Write docs”.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "shared-state-agent-readonly",
+    "name": "Agent Read-Only Context",
+    "videoName": "AgentReadOnlyContext",
+    "docPath": "shared-state/agent-readonly",
+    "route": "shared-state/agent-readonly",
+    "ideFile": "frontend/src/pages/shared-state/agent-readonly/WorkspaceContext.vue",
+    "startLine": 12,
+    "endLine": 15,
+    "extraTabs": [],
+    "prompt": "Which workspace am I in?",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "human-in-the-loop",
+    "name": "HITL Overview",
+    "videoName": "HITLOverview",
+    "docPath": "human-in-the-loop",
+    "route": "human-in-the-loop",
+    "ideFile": "frontend/src/pages/human-in-the-loop/MeetingApproval.vue",
+    "startLine": 8,
+    "endLine": 16,
+    "extraTabs": [],
+    "prompt": "Schedule a meeting with Alice from Sales about the Q3 roadmap.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "human-in-the-loop-governed-actions",
+    "name": "Governed Action Approval UI",
+    "videoName": "GovernedActionApprovalUI",
+    "docPath": "human-in-the-loop/governed-actions",
+    "route": "human-in-the-loop/governed-actions",
+    "ideFile": "frontend/src/pages/human-in-the-loop/governed-actions/Demo.vue",
+    "startLine": 19,
+    "endLine": 25,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/human-in-the-loop/governed-actions/GovernedActionTool.vue",
+        "startLine": 17,
+        "endLine": 22
+      }
+    ],
+    "prompt": "Send an email to finance@acme.test with the Q3 report. Use approve_governed_action with verdict require_approval first.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "multi-agent-subagents",
+    "name": "SubAgents",
+    "videoName": "SubAgents",
+    "docPath": "multi-agent/subagents",
+    "route": "multi-agent/subagents",
+    "ideFile": "frontend/src/pages/multi-agent/subagents/Demo.vue",
+    "startLine": 1,
+    "endLine": 6,
+    "extraTabs": [],
+    "prompt": "Research, draft, then critique a short article on why Vue's reactivity system is useful for building UIs.",
+    "waitAfterPromptMs": 8000
+  }
+]);
+
+/** Pages that are built but not filmed (not ✅ in assignment.json). None: every registered page is ✅. */
+export const SKIP_RECORDING: Record<string, string> = {};

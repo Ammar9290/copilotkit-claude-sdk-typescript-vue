@@ -1,0 +1,99 @@
+page     Quickstart                                /vue/claude-sdk-typescript
+page     Using these docs                          /vue/claude-sdk-typescript/using-these-docs
+separatorBasics                                    
+folder   Chat                                      
+page     Prebuilt Components                       /vue/claude-sdk-typescript/prebuilt-components
+folder   Custom Look and Feel                      
+page     Slots                                     /vue/claude-sdk-typescript/custom-look-and-feel/slots
+page     Headless UI                               /vue/claude-sdk-typescript/custom-look-and-feel/headless-ui
+page     Programmatic Control                      /vue/claude-sdk-typescript/programmatic-control
+folder   Threads                                   
+page     Threads Drawer                            /vue/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer
+page     Headless Threads                          /vue/claude-sdk-typescript/headless-threads
+page     Frontend-tools                            /vue/claude-sdk-typescript/frontend-tools
+separatorGenerative UI                             
+folder   Controlled                                
+page     Components as Tools                       /vue/claude-sdk-typescript/generative-ui/tool-based
+page     Tool Call Rendering                       /vue/claude-sdk-typescript/generative-ui/tool-rendering
+page     State Rendering                           /vue/claude-sdk-typescript/generative-ui/state-rendering
+folder   Open-ended                                
+page     MCP Apps                                  /vue/claude-sdk-typescript/generative-ui/mcp-apps
+separatorInteractivity                             
+folder   Shared state                              
+page     Shared State                              /vue/claude-sdk-typescript/shared-state
+page     Render agent state in your app            /vue/claude-sdk-typescript/shared-state/rendering-in-app
+page     State Streaming                           /vue/claude-sdk-typescript/shared-state/streaming
+page     Agent Read-Only Context                   /vue/claude-sdk-typescript/shared-state/agent-readonly
+folder   Human-in-the-loop                         
+page     HITL Overview                             /vue/claude-sdk-typescript/human-in-the-loop
+page     Pausing the Agent for Input               /vue/claude-sdk-typescript/human-in-the-loop/useInterrupt
+page     Headless Interrupts                       /vue/claude-sdk-typescript/human-in-the-loop/headless
+page     Governed Action Approval UI               /vue/claude-sdk-typescript/human-in-the-loop/governed-actions
+page     WebMCP                                    /vue/claude-sdk-typescript/webmcp
+separatorAgent capabilities                        
+page     Sub-agents                                /vue/claude-sdk-typescript/multi-agent/subagents
+separatorIntelligence                              
+page     Overview                                  /vue/claude-sdk-typescript/intelligence/overview
+folder   Get started                               
+page     Quickstart                                /vue/claude-sdk-typescript/intelligence/quickstart
+page     Architecture                              /vue/claude-sdk-typescript/intelligence/intelligence-platform
+page     Plans                                     /vue/claude-sdk-typescript/intelligence/plans
+folder   Features                                  
+folder   AG-UI Streams                             
+page     Overview                                  /vue/claude-sdk-typescript/AG-UI-Streams
+page     Bring your own thread system              /vue/claude-sdk-typescript/intelligence/bring-your-own-thread-system
+page     Add to Existing Threads                   /vue/claude-sdk-typescript/threads-import
+page     Thread \u0026 History Lifecycle           /vue/claude-sdk-typescript/threads-lifecycle
+page     Streams \u0026 Framework Threads          /vue/claude-sdk-typescript/intelligence/threads-explained
+folder   Automatic Learning                        
+page     Automatic Learning                        /vue/claude-sdk-typescript/learning
+page     Skill delivery                            /vue/claude-sdk-typescript/intelligence/learned-skills
+page     User Memories                             /vue/claude-sdk-typescript/intelligence/memories
+folder   Trajectories                              
+page     Overview                                  /vue/claude-sdk-typescript/intelligence/trajectories
+page     Captured data                             /vue/claude-sdk-typescript/intelligence/captured-data
+page     API reference                             /vue/claude-sdk-typescript/intelligence/trajectories-reference
+page     Standalone collector                      /vue/claude-sdk-typescript/intelligence/standalone-collector
+page     Product Analytics                         /vue/claude-sdk-typescript/intelligence/analytics
+page     Channels                                  /vue/claude-sdk-typescript/intelligence/channels
+folder   Hosting                                   
+page     Cloud-hosted                              /vue/claude-sdk-typescript/intelligence/managed-intelligence-platform
+page     Self-hosted                               /vue/claude-sdk-typescript/intelligence/self-hosting
+page     AWS ECS/Fargate                           /vue/claude-sdk-typescript/intelligence/self-hosting-ecs
+page     Local evaluation                          /vue/claude-sdk-typescript/intelligence/self-hosting-local
+separatorBackend                                   
+folder   Runtime                                   
+page     Copilot Runtime                           /vue/claude-sdk-typescript/backend/copilot-runtime
+page     Runtime HTTP endpoints                    /vue/claude-sdk-typescript/backend/runtime-endpoints
+page     Use any model router                      /vue/claude-sdk-typescript/backend/custom-agent
+page     Write your own AG-UI agent                /vue/claude-sdk-typescript/backend/custom-ag-ui-agent
+page     AgentRunner and persistence               /vue/claude-sdk-typescript/backend/agent-runner
+page     Message history                           /vue/claude-sdk-typescript/backend/message-history
+page     Self-managed agents                       /vue/claude-sdk-typescript/backend/self-managed-agents
+page     Connect AG-UI agents                      /vue/claude-sdk-typescript/backend/ag-ui
+page     Deploy to any runtime                     /vue/claude-sdk-typescript/runtime-server-adapter
+folder   Deployment                                
+page     AWS AgentCore                             /vue/claude-sdk-typescript/deploy/agentcore
+page     AWS Lambda                                /vue/claude-sdk-typescript/deploy/aws-lambda
+page     LangSmith Platform                        /vue/claude-sdk-typescript/deploy/langsmith
+folder   Debugging                                 
+page     Inspector                                 /vue/claude-sdk-typescript/inspector
+separatorLearn                                     
+folder   Concepts                                  
+page     Architecture                              /vue/claude-sdk-typescript/concepts/architecture
+page     Generative UI                             /vue/claude-sdk-typescript/concepts/generative-ui-overview
+page     Which Hook for Which Job                  /vue/claude-sdk-typescript/concepts/which-hook
+page     Open source vs Intelligence               /vue/claude-sdk-typescript/concepts/oss-vs-enterprise
+folder   Agentic Protocols                         
+page     Overview                                  /vue/claude-sdk-typescript/agentic-protocols
+page     AG-UI                                     /vue/claude-sdk-typescript/agentic-protocols/ag-ui
+page     AG-UI Middleware                          /vue/claude-sdk-typescript/agentic-protocols/ag-ui-middleware
+page     MCP                                       /vue/claude-sdk-typescript/agentic-protocols/mcp
+page     A2A                                       /vue/claude-sdk-typescript/agentic-protocols/a2a
+separatorOther                                     
+folder   Troubleshooting                           
+page     Common Copilot Issues                     /vue/claude-sdk-typescript/troubleshooting/common-issues
+page     Debug Mode                                /vue/claude-sdk-typescript/troubleshooting/debug-mode
+page     AG-UI Event Inspector                     /vue/claude-sdk-typescript/troubleshooting/event-inspector
+page     Community frameworks                      /vue/claude-sdk-typescript/community-frameworks
+page     Reference docs                            /reference/vue

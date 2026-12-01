@@ -1,0 +1,15 @@
+# Findings: CopilotKit docs, Claude Agent SDK (TypeScript) + Vue
+
+Open doc defects for https://docs.copilotkit.ai/vue/claude-sdk-typescript (Vue selected, agent built with the Claude Agent SDK in TypeScript), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
+
+Stack: `@copilotkit/vue` 1.90.2, `@copilotkit/runtime` 1.87.0, `@ag-ui/claude-agent-sdk` 0.0.9, `@anthropic-ai/claude-agent-sdk` 0.3.306, `@ag-ui/client` 1.0.2, `vue` 3.5 · Claude agents on the doc's `claude-sonnet-4-6` (`CLAUDE_MODEL`); the model-router BuiltInAgent on `gpt-6-luna` · Node 24.19.0, npm 11.17.0 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
+
+## Dev blockers (seen with `vite` and normal use of the page)
+
+None. Every in-scope page is ✅ per the team QA doc.
+
+## Minor notes
+- Quickstart: the page registers `BuiltInAgent`; its own "Already have an agent?" callout sends readers to wire an existing agent instead, so the runtime registers an `HttpAgent` per Claude agent.
+- Governed Action Approval UI: the page's `useInterrupt` panel never fires with `ClaudeAgentAdapter` (no runtime interrupts); the `useHumanInTheLoop` approval card works (team QA doc: working).
+- Threads pages need a CopilotKit Intelligence key (`CPK_INTELLIGENCE_API_KEY`); the drawer's optional `public-license-key` prop reads `VITE_COPILOTKIT_PUBLIC_LICENSE_KEY`.
+- HARNESS: ports remapped (Vite 5190, doc 5173 via `--port`; runtime 8550, doc 8200 via `PORT`; agent server 8551, doc 8000 via `AGENT_PORT` / `AGENT_URL`).
