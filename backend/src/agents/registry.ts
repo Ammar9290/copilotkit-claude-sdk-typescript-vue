@@ -39,6 +39,12 @@ import {
   writeDocumentMcpServer,
 } from "./state-rendering-backend";
 import {
+  WRITER_ALLOWED_TOOLS,
+  WRITER_MCP_SERVERS,
+  WRITER_SYSTEM_PROMPT,
+  createStateStreamingStream,
+} from "./state-streaming-backend";
+import {
   SUBAGENTS_ALLOWED_TOOLS,
   SUBAGENTS_MCP_SERVER_NAME,
   applyDelegationResult,
@@ -193,10 +199,20 @@ export const REGISTRY: Record<string, AgentDefinition> = {
     note: "Writes state through the adapter's built-in `ag_ui_update_state` tool.",
   },
   "readonly-context": { systemPrompt: DEFAULT_SYSTEM_PROMPT },
+  writer: {
+    systemPrompt: WRITER_SYSTEM_PROMPT,
+    note: "State Streaming: `write_document`'s `document` arg streams into state.document as STATE_SNAPSHOTs.",
+    mcpServers: WRITER_MCP_SERVERS,
+    allowedTools: WRITER_ALLOWED_TOOLS,
+    createStateStream: createStateStreamingStream,
+  },
 
   // ── Human in the Loop ────────────────────────────────────────────────────
   "hitl-in-chat": { systemPrompt: DEFAULT_SYSTEM_PROMPT },
   "governed-actions": { systemPrompt: DEFAULT_SYSTEM_PROMPT },
+  "hitl-headless": { systemPrompt: DEFAULT_SYSTEM_PROMPT },
+  "hitl-use-interrupt": { systemPrompt: DEFAULT_SYSTEM_PROMPT },
+  webmcp: { systemPrompt: DEFAULT_SYSTEM_PROMPT },
 
   // ── Runtime ──────────────────────────────────────────────────────────────
   "copilot-runtime-direct": {

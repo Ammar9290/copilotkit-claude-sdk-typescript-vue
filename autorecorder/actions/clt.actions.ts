@@ -186,6 +186,34 @@ export const runGovernedAction: PageActionHandler = async (page, config) => {
   await finishTurn(page, waitOf(config), base);
 };
 
+/** Pausing the Agent for Input: MeetingPicker appears in the chat; its button resolves the tool. */
+export const runUseInterruptAction: PageActionHandler = async (page, config) => {
+  const base = await sendPrompt(page, config.prompt);
+  const slot = 'button:has-text("Tomorrow at 09:00"):enabled';
+  await expectVisible(page, slot, 'schedule_meeting MeetingPicker never appeared', 90000);
+  await clickOn(page, page.locator(slot).first(), '"Tomorrow at 09:00"');
+  await finishTurn(page, waitOf(config), base);
+};
+
+/** Headless Interrupts: the panel outside the chat shows the reason; Approve resolves the tool. */
+export const runHeadlessInterruptAction: PageActionHandler = async (page, config) => {
+  const base = await sendPrompt(page, config.prompt);
+  const approve = 'section:has(> button:text-is("Reject")) button:text-is("Approve")';
+  await expectVisible(page, approve, 'request_approval never reached the headless panel', 90000);
+  await clickOn(page, page.locator(approve), '"Approve"');
+  await finishTurn(page, waitOf(config), base);
+};
+
+/** State Streaming: the LIVE badge shows while state.document grows. */
+export const runStateStreamingAction: PageActionHandler = async (page, config) => {
+  const base = await sendPrompt(page, config.prompt);
+  await expectVisible(page, 'article[aria-live="polite"] span:text-is("LIVE")', 'LIVE badge never showed', 60000);
+  await finishTurn(page, waitOf(config), base);
+  const text = (await page.locator('article[aria-live="polite"] p').innerText()).trim();
+  if (!text || text.startsWith('Waiting for a draft')) throw new Error('state.document never arrived');
+  await restOn(page, page.locator('article[aria-live="polite"]'), 2500);
+};
+
 /** Runtime HTTP endpoints: press each probe and show the JSON. */
 export const runRuntimeEndpointsAction: PageActionHandler = async (page) => {
   for (let i = 0; i < 5; i++) {

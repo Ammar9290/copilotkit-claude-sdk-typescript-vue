@@ -25,6 +25,7 @@ import {
   runFromA2uiAction,
   runFrontendToolsAction,
   runGovernedAction,
+  runHeadlessInterruptAction,
   runHeadlessThreadsAction,
   runHeadlessUiAction,
   runHitlAction,
@@ -39,11 +40,13 @@ import {
   runStandardCatalogAction,
   runStateAndActionsAction,
   runStateRenderingAction,
+  runStateStreamingAction,
   runSubagentsAction,
   runSurfacesAction,
   runThreadsLifecycleAction,
   runToolBasedAction,
   runToolRenderingAction,
+  runUseInterruptAction,
 } from './clt.actions';
 
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
@@ -66,6 +69,9 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
 
   'human-in-the-loop': runHitlAction,
   'human-in-the-loop-governed-actions': runGovernedAction,
+  'human-in-the-loop-useinterrupt': runUseInterruptAction,
+  'human-in-the-loop-headless': runHeadlessInterruptAction,
+  'shared-state-streaming': runStateStreamingAction,
 
 
   'multi-agent-subagents': runSubagentsAction,

@@ -61,7 +61,13 @@ export const PAGES = definePages([
     "ideFile": "frontend/src/pages/custom-look-and-feel/slots/Demo.vue",
     "startLine": 42,
     "endLine": 50,
-    "extraTabs": [],
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/custom-look-and-feel/slots/Demo.vue",
+        "startLine": 68,
+        "endLine": 79
+      }
+    ],
     "prompt": "Explain Vue slots in two sentences.",
     "waitAfterPromptMs": 4000
   },
@@ -87,7 +93,13 @@ export const PAGES = definePages([
     "ideFile": "frontend/src/pages/programmatic-control/AgentTrigger.vue",
     "startLine": 65,
     "endLine": 66,
-    "extraTabs": [],
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/programmatic-control/Demo.vue",
+        "startLine": 11,
+        "endLine": 14
+      }
+    ],
     "prompt": "(button) Run agent",
     "waitAfterPromptMs": 4000
   },
@@ -168,8 +180,8 @@ export const PAGES = definePages([
     "extraTabs": [
       {
         "filePath": "backend/src/agents/state-rendering-backend.ts",
-        "startLine": 161,
-        "endLine": 179
+        "startLine": 166,
+        "endLine": 184
       }
     ],
     "prompt": "Write a short report on why Vue's reactivity model is useful.",
@@ -215,6 +227,25 @@ export const PAGES = definePages([
     "waitAfterPromptMs": 4000
   },
   {
+    "id": "shared-state-streaming",
+    "name": "State Streaming",
+    "videoName": "StateStreaming",
+    "docPath": "shared-state/streaming",
+    "route": "shared-state/streaming",
+    "ideFile": "frontend/src/pages/shared-state/streaming/StreamingDocument.vue",
+    "startLine": 7,
+    "endLine": 13,
+    "extraTabs": [
+      {
+        "filePath": "backend/src/agents/state-streaming-backend.ts",
+        "startLine": 76,
+        "endLine": 118
+      }
+    ],
+    "prompt": "Draft a short document about why Vue's reactivity is useful.",
+    "waitAfterPromptMs": 4000
+  },
+  {
     "id": "shared-state-agent-readonly",
     "name": "Agent Read-Only Context",
     "videoName": "AgentReadOnlyContext",
@@ -236,8 +267,52 @@ export const PAGES = definePages([
     "ideFile": "frontend/src/pages/human-in-the-loop/MeetingApproval.vue",
     "startLine": 8,
     "endLine": 16,
-    "extraTabs": [],
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/human-in-the-loop/TimePickerCard.vue",
+        "startLine": 13,
+        "endLine": 24
+      }
+    ],
     "prompt": "Schedule a meeting with Alice from Sales about the Q3 roadmap.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "human-in-the-loop-useinterrupt",
+    "name": "Pausing the Agent for Input",
+    "videoName": "PausingTheAgentForInput",
+    "docPath": "human-in-the-loop/useInterrupt",
+    "route": "human-in-the-loop/useInterrupt",
+    "ideFile": "frontend/src/pages/human-in-the-loop/useInterrupt/MeetingTool.vue",
+    "startLine": 5,
+    "endLine": 10,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/human-in-the-loop/useInterrupt/MeetingPicker.vue",
+        "startLine": 9,
+        "endLine": 20
+      }
+    ],
+    "prompt": "Book a call with me about the Q3 roadmap.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "human-in-the-loop-headless",
+    "name": "Headless Interrupts",
+    "videoName": "HeadlessInterrupts",
+    "docPath": "human-in-the-loop/headless",
+    "route": "human-in-the-loop/headless",
+    "ideFile": "frontend/src/pages/human-in-the-loop/headless/HeadlessApprovalPanel.vue",
+    "startLine": 7,
+    "endLine": 19,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/human-in-the-loop/headless/ApprovalBridge.vue",
+        "startLine": 11,
+        "endLine": 19
+      }
+    ],
+    "prompt": "Delete the staging database. Ask for my approval with request_approval first.",
     "waitAfterPromptMs": 4000
   },
   {
@@ -254,9 +329,27 @@ export const PAGES = definePages([
         "filePath": "frontend/src/pages/human-in-the-loop/governed-actions/GovernedActionTool.vue",
         "startLine": 17,
         "endLine": 22
+      },
+      {
+        "filePath": "frontend/src/pages/human-in-the-loop/governed-actions/GovernedActionCard.vue",
+        "startLine": 17,
+        "endLine": 35
       }
     ],
     "prompt": "Send an email to finance@acme.test with the Q3 report. Use approve_governed_action with verdict require_approval first.",
+    "waitAfterPromptMs": 4000
+  },
+  {
+    "id": "webmcp",
+    "name": "WebMCP",
+    "videoName": "WebMCP",
+    "docPath": "webmcp",
+    "route": "webmcp",
+    "ideFile": "frontend/src/pages/webmcp/OrderSearch.vue",
+    "startLine": 16,
+    "endLine": 31,
+    "extraTabs": [],
+    "prompt": "Which of my orders are still open?",
     "waitAfterPromptMs": 4000
   },
   {
@@ -274,5 +367,10 @@ export const PAGES = definePages([
   }
 ]);
 
-/** Pages that are built but not filmed (not ✅ in assignment.json). None: every registered page is ✅. */
-export const SKIP_RECORDING: Record<string, string> = {};
+/** Pages that are built but not filmed (not ✅ in assignment.json). */
+export const SKIP_RECORDING: Record<string, string> = {
+  'shared-state-streaming': 'N/A in assignment.json (route added 2026-12-02, not filmed yet)',
+  'human-in-the-loop-useinterrupt': 'N/A in assignment.json (route added 2026-12-02, not filmed yet)',
+  'human-in-the-loop-headless': 'N/A in assignment.json (route added 2026-12-02, not filmed yet)',
+  'webmcp': 'N/A in assignment.json (route added 2026-12-02, not filmed yet)',
+};
