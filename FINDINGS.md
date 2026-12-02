@@ -13,3 +13,4 @@ None. Every in-scope page is ✅ per the team QA doc.
 - Governed Action Approval UI: the page's `useInterrupt` panel never fires with `ClaudeAgentAdapter` (no runtime interrupts); the `useHumanInTheLoop` approval card works (team QA doc: working).
 - Threads pages need a CopilotKit Intelligence key (`CPK_INTELLIGENCE_API_KEY`); the drawer's optional `public-license-key` prop reads `VITE_COPILOTKIT_PUBLIC_LICENSE_KEY`.
 - HARNESS: ports remapped (Vite 5190, doc 5173 via `--port`; runtime 8550, doc 8200 via `PORT`; agent server 8551, doc 8000 via `AGENT_PORT` / `AGENT_URL`).
+- Doc sync 2026-12-02: 16 Vue pages now 404 (auth, generative-ui/a2ui + dynamic/fixed-schema, generative-ui/components + 8 subpages, hashbrown, json-render, open-generative-ui). None is in assignment.json or the recorder, so nothing to retire. Programmatic Control left the Vue sidebar (reachable: none).

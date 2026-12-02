@@ -64,9 +64,14 @@ const labels = {
             </CopilotChatMessageView>
           </template>
 
-          <!-- [!code highlight:7] -->
+          <!-- [!code highlight:12] -->
           <template #input="inputProps">
-            <CopilotChatInput v-bind="inputProps">
+            <CopilotChatInput
+              v-bind="inputProps"
+              :mode="inputProps.inputMode"
+              :tools-menu="inputProps.inputToolsMenu"
+              :show-disclaimer="true"
+            >
               <template #disclaimer>
                 <p class="support-disclaimer">Responses may be inaccurate.</p>
               </template>

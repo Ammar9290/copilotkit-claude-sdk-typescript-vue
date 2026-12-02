@@ -2,9 +2,9 @@
 
 > Create a two-way connection between your UI and agent state.
 
-## What is shared state?
+## What is shared state? [#what-is-shared-state]
 
-Agentic Copilots maintain a shared state that seamlessly connects your UI with the agent's execution. This shared state system allows you to:
+Shared state connects your UI with the agent's run. With shared state you can:
 
 - Display the agent's current progress and intermediate results
 - Update the agent's state through UI interactions
@@ -18,7 +18,7 @@ Agentic Copilots maintain a shared state that seamlessly connects your UI with t
   className="rounded-lg shadow-lg border mt-0"
 />
 
-## When should I use this?
+## When should I use this? [#when-should-i-use-this]
 
 Use shared state when you want the agent and the user to collaborate through the same application state. The agent's outputs are reflected in the UI, and user updates in the UI are reflected in the agent's execution.
 
@@ -29,7 +29,7 @@ Use shared state when you want the agent and the user to collaborate through the
   surface="docs_shared_state"
 />
 
-## Reading agent state
+## Reading agent state [#reading-agent-state]
 
 <Steps>
   <Step>
@@ -39,7 +39,6 @@ Use shared state when you want the agent and the user to collaborate through the
     for writing notes back into CopilotKit state. Keep the state contract small,
     typed, and mirrored by the UI components that read the same values.
 
-    
 ~~~~typescript title="shared-state-read-write-prompt.ts"
 export interface Preferences {
   name?: string;
@@ -137,7 +136,6 @@ export function buildSharedStateReadWriteSystemPrompt(
     The route reads the current preferences and notes, then registers
     `SET_NOTES_TOOL_SCHEMA` with `runAgenticLoop`.
 
-    
 ~~~~typescript title="agent_server.ts"
 app.post(
   "/shared-state-read-write",
@@ -169,7 +167,6 @@ app.post(
     transport, frontend/runtime tools, extended thinking, or structured user
     content use the direct Anthropic Messages API fallback.
 
-    
 ~~~~typescript title="claude-agent-sdk-adapter.ts"
 export function shouldUseClaudeAgentSdk({
   input,
@@ -205,8 +202,6 @@ export function shouldUseClaudeAgentSdk({
 }
 ~~~~
 
-
-    
 ~~~~typescript title="agent_server.ts"
   if (
     shouldUseClaudeAgentSdk({
@@ -250,7 +245,6 @@ export function shouldUseClaudeAgentSdk({
     list. The schema becomes an executable SDK tool named
     `mcp__copilotkit__set_notes`.
 
-    
 ~~~~typescript title="claude-agent-sdk-adapter.ts"
 function createClaudeAgentAdapter({
   toolSchemas,
@@ -290,8 +284,6 @@ function createClaudeAgentAdapter({
 }
 ~~~~
 
-
-    
 ~~~~typescript title="claude-agent-sdk-adapter.ts"
 const COPILOTKIT_MCP_SERVER_NAME = "copilotkit";
 const COPILOTKIT_TOOL_PREFIX = `mcp__${COPILOTKIT_MCP_SERVER_NAME}__`;
@@ -370,7 +362,6 @@ function buildBackendToolServer({
     The backend handler validates the tool arguments and returns the updated
     state. The adapter emits that state as a snapshot after the tool result.
 
-    
 ~~~~typescript title="agent_server.ts"
   if (toolName === "set_notes") {
     const notes = Array.isArray(toolInput.notes)
@@ -418,7 +409,7 @@ const state = computed(
 
 The returned `agent.value.state` is a plain object. Read it like any other reactive application data and render the parts you care about: agent-written notes, structured outputs, progress indicators, or anything else the agent has put there.
 
-## Writing agent state
+## Writing agent state [#writing-agent-state]
 
 The same agent object exposes `setState`. Calling it from a UI event handler pushes the new value into shared state, and the agent reads it back on its next turn. The UI's writes visibly steer the model.
 
@@ -441,13 +432,13 @@ function setTone(tone: string) {
 </template>
 ```
 
-This is what makes the channel two-way: the UI doesn't just observe the agent, it can hand the agent fresh inputs — preferences, selections, or partial work — without going through the chat thread.
+The UI can also send the agent new inputs, such as preferences, selections, or partial work, without the chat.
 
-## Rendering shared state in the UI
+## Rendering shared state in the UI [#rendering-shared-state-in-the-ui]
 
 Because `agent.state` is plain data exposed through a Vue ref, the UI layer is ordinary Vue. The example above wires the agent's outputs into a list and feeds user edits back through `setState`.
 
-Nothing about this is chat-specific: `useAgent` works in any component under `CopilotKitProvider`, so you can render agent state in your main view or canvas, not just inside the chat panel. See **[Render agent state in your app](/vue/claude-sdk-typescript/vue/shared-state/rendering-in-app)** for the full main-view pattern.
+Nothing about this is chat-specific: `useAgent` works in any component under `CopilotKitProvider`, so you can render shared state in your main view or canvas, not just inside the chat panel. See **[Render agent state in your app](/vue/shared-state/rendering-in-app)** for the full main-view pattern.
 
 ```vue title="src/App.vue"
 <script setup lang="ts">
@@ -463,12 +454,11 @@ import SharedWorkspace from "./components/SharedWorkspace.vue";
 </template>
 ```
 
-## Streaming partial state updates
+## Streaming partial state updates [#streaming-partial-state-updates]
 
-By default, agent state only updates *between* backend checkpoints, so a long-running tool call appears as one big burst at the end. State streaming forwards a specific tool argument straight into a state key *as it's being generated*, so the UI can watch the answer assemble token-by-token.
+By default, shared state only updates *between* backend checkpoints, so a long-running tool call appears as one big burst at the end. State streaming copies a tool argument into a state key while the model writes it, so the UI can watch the answer assemble token-by-token. The sample below is the LangGraph (Python) version.
 
-```typescript
-// src/app/demos/shared-state-streaming/state-streaming-backend.snippet.ts
+```typescript title="src/app/demos/shared-state-streaming/state-streaming-backend.ts"
 import { EventType } from "@ag-ui/core";
 import type Anthropic from "@anthropic-ai/sdk";
 
@@ -578,14 +568,14 @@ export function emitStreamingDocumentState(
 }
 ```
 
-See **[State streaming](/vue/claude-sdk-typescript/vue/shared-state/streaming)** for the full walkthrough, including the corresponding `useAgent` subscription on the frontend.
+See **[State streaming](/vue/shared-state/streaming)** for the full walkthrough, including the corresponding `useAgent` subscription on the frontend.
 
-## Read-only context
+## Read-only context [#read-only-context]
 
 When a value is **UI-owned** and the agent should read it but never write it back, such as current user, selected record, or scroll position, reach for `useAgentContext` instead of full shared state. It publishes values as a one-way UI-to-agent channel that auto-unregisters on unmount.
 
 `useAgentContext` is a separate read-only capability; it does not replace the bidirectional `agent.state` / `agent.setState(...)` contract above.
 
-See **[Agent read-only context](/vue/claude-sdk-typescript/vue/shared-state/agent-readonly)** for the full pattern.
+See **[Agent read-only context](/vue/shared-state/agent-readonly)** for the full pattern.
 
 <IntegrationGrid path="shared-state" exclude={["agno", "agent-spec", "spring-ai", "langroid"]} />

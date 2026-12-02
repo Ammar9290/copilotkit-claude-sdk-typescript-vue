@@ -46,6 +46,9 @@ export const WRITE_DOCUMENT_TOOL_SCHEMA: Anthropic.Tool = {
 };
 
 export function partialJsonStringProperty(source: string, key: string): string | null {
+  // Hand-rolled partial-JSON string extraction with no external dependency
+  // (mirrors the Python sibling snippet). Reads the current value of a string
+  // property from a partial buffer, tolerating truncation mid-value.
   const marker = JSON.stringify(key);
   const keyPos = source.indexOf(marker);
   if (keyPos < 0) return null;
@@ -68,6 +71,8 @@ export function partialJsonStringProperty(source: string, key: string): string |
       rawChars.push(char);
     }
   }
+  // A buffer truncated mid-escape drops the dangling backslash (matching the
+  // Python sibling) so the partial value still parses instead of forcing null.
 
   try {
     return JSON.parse(`"${rawChars.join("")}"`) as string;

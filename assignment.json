@@ -103,11 +103,12 @@
    "group": "Chat",
    "child": true,
    "docPath": "programmatic-control",
-   "reachable": "sidebar",
+   "reachable": "none",
    "status": "✅",
    "findings": [],
    "notes": [
-    "Status from the harness's own status data (not in the team doc): ✅ working."
+    "Status from the harness's own status data (not in the team doc): ✅ working.",
+    "2026-12-02 doc sync: the page is no longer in the live Vue sidebar (reachable: none)."
    ],
    "probed": false,
    "links": [
