@@ -2,6 +2,31 @@
 
 What each `drift.mjs --sync` took into the snapshot (newest first).
 
+## 2026-12-07
+
+- (root): LOW prose (+1 / -1)
+- shared-state: LOW prose (+1 / -1)
+- shared-state/streaming: LOW prose (+1 / -1)
+- shared-state/agent-readonly: LOW prose (+1 / -1)
+- auth: live HTTP 404, snapshot left as is
+- webmcp: HIGH code, structure (+111 / -28)
+- generative-ui/a2ui/dynamic-schema: live HTTP 404, snapshot left as is
+- generative-ui/a2ui/fixed-schema: live HTTP 404, snapshot left as is
+- generative-ui/a2ui: live HTTP 404, snapshot left as is
+- generative-ui/components/from-a2ui: live HTTP 404, snapshot left as is
+- generative-ui/components/catalogs: live HTTP 404, snapshot left as is
+- generative-ui/components: live HTTP 404, snapshot left as is
+- generative-ui/components/markdown-mode: live HTTP 404, snapshot left as is
+- generative-ui/components/standard-catalog: live HTTP 404, snapshot left as is
+- generative-ui/hashbrown: live HTTP 404, snapshot left as is
+- generative-ui/components/transports: live HTTP 404, snapshot left as is
+- generative-ui/components/state-and-actions: live HTTP 404, snapshot left as is
+- generative-ui/components/surfaces: live HTTP 404, snapshot left as is
+- generative-ui/components/theming: live HTTP 404, snapshot left as is
+- generative-ui/json-render: live HTTP 404, snapshot left as is
+- generative-ui/open-generative-ui: live HTTP 404, snapshot left as is
+- quickstart: LOW prose (+1 / -1)
+
 ## 2026-12-02
 
 - custom-look-and-feel/headless-ui: NEW new (+184 / -0)

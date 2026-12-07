@@ -1,6 +1,6 @@
 {
  "root": "vue/claude-sdk-typescript",
- "savedAt": "2026-12-02",
+ "savedAt": "2026-12-07",
  "pages": [
   {
    "url": "/vue/claude-sdk-typescript",
@@ -68,11 +68,6 @@
    "group": "Basics > Threads"
   },
   {
-   "url": "/vue/claude-sdk-typescript/generative-ui/mcp-apps",
-   "name": "MCP Apps",
-   "group": "Generative UI > Open-ended"
-  },
-  {
    "url": "/vue/claude-sdk-typescript/generative-ui/tool-based",
    "name": "Components as Tools",
    "group": "Generative UI > Controlled"
@@ -106,6 +101,11 @@
    "url": "/vue/claude-sdk-typescript/shared-state/agent-readonly",
    "name": "Agent Read-Only Context",
    "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/vue/claude-sdk-typescript/generative-ui/mcp-apps",
+   "name": "MCP Apps",
+   "group": "Generative UI > Open-ended"
   },
   {
    "url": "/vue/claude-sdk-typescript/human-in-the-loop",
