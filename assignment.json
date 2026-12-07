@@ -419,7 +419,7 @@
    "status": "N/A",
    "findings": [],
    "notes": [
-    "Not in the team doc and no route in this harness yet (not built, not filmed)."
+    "2026-12-07: live page has code, but it needs a browser exposing document.modelContext (Chrome 149 origin trial or chrome://flags/#enable-webmcp-testing); the CI/probe Chromium lacks it, so CopilotKit no-ops and the page is untestable here -> kept N/A, not filmed."
    ],
    "probed": false,
    "links": []
