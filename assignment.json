@@ -305,10 +305,11 @@
       "child": true,
       "docPath": "shared-state/streaming",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
-        "Team doc: ✅ working, but this harness has no route for it yet (not built, not filmed)."
+        "Team doc: ✅ working, but this harness has no route for it yet (not built, not filmed).",
+        "2026-12-07: CI probe passed twice (runs 47853888715/47855395638) -> ✅."
       ],
       "probed": false,
       "links": []
@@ -361,10 +362,11 @@
       "child": true,
       "docPath": "human-in-the-loop/useInterrupt",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
-        "Team doc: ✅ working, but this harness has no route for it yet (not built, not filmed)."
+        "Team doc: ✅ working, but this harness has no route for it yet (not built, not filmed).",
+        "2026-12-07: CI probe passed twice (runs 47853888715/47855395638) -> ✅."
       ],
       "probed": false,
       "links": []
@@ -377,10 +379,11 @@
       "child": true,
       "docPath": "human-in-the-loop/headless",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
-        "Not in the team doc and no route in this harness yet (not built, not filmed)."
+        "Not in the team doc and no route in this harness yet (not built, not filmed).",
+        "2026-12-07: CI probe passed twice (runs 47853888715/47855395638) -> ✅."
       ],
       "probed": false,
       "links": []

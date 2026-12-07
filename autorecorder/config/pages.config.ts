@@ -369,8 +369,5 @@ export const PAGES = definePages([
 
 /** Pages that are built but not filmed (not ✅ in assignment.json). */
 export const SKIP_RECORDING: Record<string, string> = {
-  'shared-state-streaming': 'N/A in assignment.json (route added 2026-12-02, not filmed yet)',
-  'human-in-the-loop-useinterrupt': 'N/A in assignment.json (route added 2026-12-02, not filmed yet)',
-  'human-in-the-loop-headless': 'N/A in assignment.json (route added 2026-12-02, not filmed yet)',
   'webmcp': 'N/A in assignment.json (route added 2026-12-02, not filmed yet)',
 };
