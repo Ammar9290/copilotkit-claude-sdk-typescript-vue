@@ -6,7 +6,13 @@ Stack: `@copilotkit/vue` 1.90.2, `@copilotkit/runtime` 1.87.0, `@ag-ui/claude-ag
 
 ## Dev blockers (seen with `vite` and normal use of the page)
 
-None. Every in-scope page is ✅ per the team QA doc.
+### [Tool Call Rendering](https://docs.copilotkit.ai/vue/claude-sdk-typescript/generative-ui/tool-rendering)
+**#1 `useRenderTool("get_weather")` never matches: the Claude adapter emits the tool as `mcp__…get_weather`, so no card renders.**
+- **Result:** CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit); previously ✅ (new break, confirmed by two probe runs).
+
+### [Shared State](https://docs.copilotkit.ai/vue/claude-sdk-typescript/shared-state)
+**#2 `set_notes` never writes state: the write-back expects the bare tool name but the adapter emits it with the `mcp__` prefix.**
+- **Result:** CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit); previously ✅ (new break, confirmed by two probe runs).
 
 ## Minor notes
 - Quickstart: the page registers `BuiltInAgent`; its own "Already have an agent?" callout sends readers to wire an existing agent instead, so the runtime registers an `HttpAgent` per Claude agent.
