@@ -16,6 +16,12 @@ import { type ActionContext, type PageActionHandler, type PageRecordConfig } fro
 import { runPromptAction } from './helpers';
 import { hideDevChrome, liftAboveTaskbar, waitForPageReady, type ReadyOptions } from './page-ready';
 import {
+  runComponentsA2uiSurfaceAction,
+  runComponentsCatalogsAction,
+  runComponentsFromA2uiAction,
+  runComponentsStateAndActionsAction,
+  runComponentsSurfacesPageAction,
+  runComponentsTableAction,
   HEADLESS_INPUT,
   runAgentRunnerAction,
   runAgUiAction,
@@ -75,6 +81,15 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
 
 
   'multi-agent-subagents': runSubagentsAction,
+  // ADDED (2026-12-08): Components and surfaces sub-pages (React docs page, Vue tab).
+  'generative-ui-components-surfaces': runComponentsSurfacesPageAction,
+  'generative-ui-components-catalogs': runComponentsCatalogsAction,
+  'generative-ui-components-standard-catalog': runComponentsTableAction,
+  'generative-ui-components-state-and-actions': runComponentsStateAndActionsAction,
+  'generative-ui-components-theming': runComponentsA2uiSurfaceAction,
+  'generative-ui-components-transports': runComponentsTableAction,
+  'generative-ui-components-markdown-mode': runComponentsA2uiSurfaceAction,
+  'generative-ui-components-from-a2ui': runComponentsFromA2uiAction,
 };
 
 /**

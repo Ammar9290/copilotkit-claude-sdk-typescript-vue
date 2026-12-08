@@ -464,6 +464,142 @@
       "links": []
     },
     {
+      "id": "generative-ui-components-surfaces",
+      "label": "Surfaces",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), on this repo's runtime (:8550) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-catalogs",
+      "label": "Catalogs",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/catalogs",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/catalogs (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), on this repo's runtime (:8550) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-standard-catalog",
+      "label": "Standard catalog",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/standard-catalog",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/standard-catalog (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), on this repo's runtime (:8550) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-state-and-actions",
+      "label": "State and actions",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/state-and-actions",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/state-and-actions (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), on this repo's runtime (:8550) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-theming",
+      "label": "Theming",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/theming",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/theming (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), on this repo's runtime (:8550) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-transports",
+      "label": "Transports",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/transports",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/transports (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), on this repo's runtime (:8550) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-markdown-mode",
+      "label": "Markdown mode",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/markdown-mode",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/markdown-mode (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), on this repo's runtime (:8550) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-from-a2ui",
+      "label": "Adopt from A2UI",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/from-a2ui",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/from-a2ui (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), on this repo's runtime (:8550) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
       "id": "backend-copilot-runtime",
       "label": "Copilot Runtime",
       "kind": "guide",

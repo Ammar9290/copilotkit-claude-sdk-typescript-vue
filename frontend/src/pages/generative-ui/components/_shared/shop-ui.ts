@@ -1,8 +1,7 @@
-/** `src/shop-ui.ts` from the Catalogs page (Vue tab), verbatim. */
 import { z } from "zod";
 import { createGenerativeUI } from "@copilotkit/vue/v2/generative-ui";
-import ProductCard from "./ProductCard.vue";
-import ProductGrid from "./ProductGrid.vue";
+import ProductCard from "./components/ProductCard.vue";
+import ProductGrid from "./components/ProductGrid.vue";
 
 export const shopUI = createGenerativeUI({
   id: "acme/shop@1",

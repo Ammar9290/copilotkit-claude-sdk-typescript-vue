@@ -384,6 +384,278 @@ export const PAGES = definePages([
     "prompt": "Compare the Starter, Team, and Enterprise plans in a table",
     "waitAfterPromptMs": 4000,
     "docStorage": { "frontend_framework": "vue" }
+  },
+  // ADDED (2026-12-08, owner's request): the React docs page's Components and surfaces sub-pages
+  // (React sidebar, Generative UI > Declarative), Vue tab, built as frontend/ routes on this repo's own
+  // runtime (/api/copilotkit, :8550) and Claude agents. docStorage opens each docs page on its Vue tab.
+  {
+    "id": "generative-ui-components-surfaces",
+    "name": "Surfaces",
+    "videoName": "Surfaces",
+    "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces",
+    "route": "generative-ui/components/surfaces",
+    "ideFile": "frontend/src/pages/generative-ui/components/_shared/components/FeaturedProducts.vue",
+    "startLine": 1,
+    "endLine": 19,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/_shared/ShopProvider.vue",
+        "startLine": 1,
+        "endLine": 21
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/_shared/components/ProductRecommendations.vue",
+        "startLine": 1,
+        "endLine": 16
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/_shared/components/RetryFallback.vue",
+        "startLine": 1,
+        "endLine": 9
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/surfaces/Demo.vue",
+        "startLine": 1,
+        "endLine": 68
+      }
+    ],
+    "prompt": "show me cheap running shoes",
+    "waitAfterPromptMs": 4000,
+    "docStorage": {
+      "frontend_framework": "vue"
+    },
+    "expectUi": [{"name": "featured ProductGrid in the page target", "selector": "[data-generative-ui-surface] article"}],
+    // CHANGED: slow timeouts, as the React repo uses for these pages: a run carries the catalog and its guide.
+    "timeouts": {"replyStartMs": 180000, "replyStreamMs": 120000}
+  },
+  {
+    "id": "generative-ui-components-catalogs",
+    "name": "Catalogs",
+    "videoName": "Catalogs",
+    "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/catalogs",
+    "route": "generative-ui/components/catalogs",
+    "ideFile": "frontend/src/pages/generative-ui/components/_shared/shop-ui.ts",
+    "startLine": 1,
+    "endLine": 21,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/_shared/components/ProductGrid.vue",
+        "startLine": 1,
+        "endLine": 12
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/_shared/components/ProductCard.vue",
+        "startLine": 1,
+        "endLine": 11
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/catalogs/Demo.vue",
+        "startLine": 1,
+        "endLine": 32
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/catalogs/export-catalog.ts",
+        "startLine": 1,
+        "endLine": 10
+      }
+    ],
+    "prompt": "Show me the three cheapest products in a product grid.",
+    "waitAfterPromptMs": 4000,
+    "docStorage": {
+      "frontend_framework": "vue"
+    },
+    "expectUi": [{"name": "ProductCard", "selector": "article img"}],
+    // CHANGED: slow timeouts, as the React repo uses for these pages: a run carries the catalog and its guide.
+    "timeouts": {"replyStartMs": 180000, "replyStreamMs": 120000}
+  },
+  {
+    "id": "generative-ui-components-standard-catalog",
+    "name": "Standard catalog",
+    "videoName": "StandardCatalog",
+    "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/standard-catalog",
+    "route": "generative-ui/components/standard-catalog",
+    "ideFile": "frontend/src/pages/generative-ui/components/standard-catalog/StandardProvider.vue",
+    "startLine": 1,
+    "endLine": 11,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/standard-catalog/extend-ui.ts",
+        "startLine": 1,
+        "endLine": 15
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/standard-catalog/omit-ui.ts",
+        "startLine": 1,
+        "endLine": 8
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/standard-catalog/override-ui.ts",
+        "startLine": 1,
+        "endLine": 10
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/standard-catalog/MyCard.vue",
+        "startLine": 1,
+        "endLine": 6
+      }
+    ],
+    "prompt": "Compare the Starter, Team, and Enterprise plans in a table",
+    "waitAfterPromptMs": 4000,
+    "docStorage": {
+      "frontend_framework": "vue"
+    },
+    "expectUi": [{"name": "table", "selector": "table"}],
+    // CHANGED: slow timeouts, as the React repo uses for these pages: a run carries the catalog and its guide.
+    "timeouts": {"replyStartMs": 180000, "replyStreamMs": 120000}
+  },
+  {
+    "id": "generative-ui-components-state-and-actions",
+    "name": "State and actions",
+    "videoName": "StateAndActions",
+    "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/state-and-actions",
+    "route": "generative-ui/components/state-and-actions",
+    "ideFile": "frontend/src/pages/generative-ui/components/state-and-actions/shop-ui.ts",
+    "startLine": 1,
+    "endLine": 54,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/state-and-actions/CartState.vue",
+        "startLine": 1,
+        "endLine": 8
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/state-and-actions/CartActions.vue",
+        "startLine": 1,
+        "endLine": 11
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/state-and-actions/ProductCard.vue",
+        "startLine": 1,
+        "endLine": 26
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/state-and-actions/CheckoutForm.vue",
+        "startLine": 1,
+        "endLine": 7
+      }
+    ],
+    "prompt": "Show a ProductCard for the Road Runner Running Shoe (productId rs-01).",
+    "waitAfterPromptMs": 4000,
+    "docStorage": {
+      "frontend_framework": "vue"
+    },
+    "expectUi": [{"name": "ProductCard with bound inCart", "selector": "[data-testid=\"in-cart\"]"}],
+    // CHANGED: slow timeouts, as the React repo uses for these pages: a run carries the catalog and its guide.
+    "timeouts": {"replyStartMs": 180000, "replyStreamMs": 120000}
+  },
+  {
+    "id": "generative-ui-components-theming",
+    "name": "Theming",
+    "videoName": "Theming",
+    "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/theming",
+    "route": "generative-ui/components/theming",
+    "ideFile": "frontend/src/pages/generative-ui/components/theming/ThemedProvider.vue",
+    "startLine": 1,
+    "endLine": 17,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/theming/theme.ts",
+        "startLine": 1,
+        "endLine": 19
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/theming/Demo.vue",
+        "startLine": 1,
+        "endLine": 39
+      }
+    ],
+    "prompt": "Show a sign-up form for our newsletter with an email field and a submit button.",
+    "waitAfterPromptMs": 4000,
+    "docStorage": {
+      "frontend_framework": "vue"
+    },
+    "expectUi": [{"name": "surface", "selector": ".a2ui-surface"}],
+    // CHANGED: slow timeouts, as the React repo uses for these pages: a run carries the catalog and its guide.
+    "timeouts": {"replyStartMs": 180000, "replyStreamMs": 120000}
+  },
+  {
+    "id": "generative-ui-components-transports",
+    "name": "Transports",
+    "videoName": "Transports",
+    "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/transports",
+    "route": "generative-ui/components/transports",
+    "ideFile": "frontend/src/pages/generative-ui/components/transports/Demo.vue",
+    "startLine": 1,
+    "endLine": 48,
+    "extraTabs": [],
+    "prompt": "Compare the Starter, Team, and Enterprise plans in a table",
+    "waitAfterPromptMs": 4000,
+    "docStorage": {
+      "frontend_framework": "vue"
+    },
+    "expectUi": [{"name": "table", "selector": "table"}],
+    // CHANGED: slow timeouts, as the React repo uses for these pages: a run carries the catalog and its guide.
+    "timeouts": {"replyStartMs": 180000, "replyStreamMs": 120000}
+  },
+  {
+    "id": "generative-ui-components-markdown-mode",
+    "name": "Markdown mode",
+    "videoName": "MarkdownMode",
+    "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/markdown-mode",
+    "route": "generative-ui/components/markdown-mode",
+    "ideFile": "frontend/src/pages/generative-ui/components/markdown-mode/App.vue",
+    "startLine": 1,
+    "endLine": 10,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/markdown-mode/Demo.vue",
+        "startLine": 1,
+        "endLine": 45
+      }
+    ],
+    "prompt": "Give me an estimate I can play with: a slider for the number of seats (1-50) and the monthly price at $29 per seat.",
+    "waitAfterPromptMs": 4000,
+    "docStorage": {
+      "frontend_framework": "vue"
+    },
+    "expectUi": [{"name": "surface in the reply", "selector": ".a2ui-surface"}],
+    // CHANGED: slow timeouts, as the React repo uses for these pages: a run carries the catalog and its guide.
+    "timeouts": {"replyStartMs": 180000, "replyStreamMs": 120000}
+  },
+  {
+    "id": "generative-ui-components-from-a2ui",
+    "name": "Adopt from A2UI",
+    "videoName": "FromA2UI",
+    "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/from-a2ui",
+    "route": "generative-ui/components/from-a2ui",
+    "ideFile": "frontend/src/pages/generative-ui/components/from-a2ui/app-ui.ts",
+    "startLine": 1,
+    "endLine": 18,
+    "extraTabs": [
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/from-a2ui/Demo.vue",
+        "startLine": 1,
+        "endLine": 23
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/from-a2ui/Airport.vue",
+        "startLine": 1,
+        "endLine": 11
+      },
+      {
+        "filePath": "frontend/src/pages/generative-ui/components/from-a2ui/Arrow.vue",
+        "startLine": 1,
+        "endLine": 4
+      }
+    ],
+    "prompt": "Show the flight from SFO (San Francisco) to JFK (New York): an Airport, an Arrow and an Airport, in a Row.",
+    "waitAfterPromptMs": 4000,
+    "docStorage": {
+      "frontend_framework": "vue"
+    },
+    "expectUi": [{"name": "Airport", "selector": "[data-testid=\"airport\"]"}],
+    // CHANGED: slow timeouts, as the React repo uses for these pages: a run carries the catalog and its guide.
+    "timeouts": {"replyStartMs": 180000, "replyStreamMs": 120000}
   }
 ]);
 

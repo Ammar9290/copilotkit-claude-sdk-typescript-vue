@@ -1,8 +1,7 @@
 <script setup lang="ts">
-/** `src/components/FeaturedProducts.vue` from the Surfaces page (Vue tab), verbatim. */
 import { GenerativeUISurface } from "@copilotkit/vue/v2/generative-ui";
-import type { Product } from "../_shared/products";
-import { shopUI } from "../_shared/shop-ui";
+import type { Product } from "../product";
+import { shopUI } from "../shop-ui";
 import ProductRow from "./ProductRow.vue";
 
 defineProps<{ products: Product[] }>();

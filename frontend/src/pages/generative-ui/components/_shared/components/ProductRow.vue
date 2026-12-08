@@ -1,6 +1,9 @@
 <script setup lang="ts">
-/** The default content of the "featured" surface before the agent draws into it. Ours; the page imports it unpublished. */
-import type { Product } from "../_shared/products";
+/**
+ * ADDED: NOT DOC CODE. FeaturedProducts.vue (Surfaces page) imports `./ProductRow.vue`, the
+ * fallback row it shows until the agent renders into the target, and never publishes it.
+ */
+import type { Product } from "../product";
 
 defineProps<{ products: Product[] }>();
 </script>

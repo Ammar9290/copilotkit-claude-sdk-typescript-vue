@@ -2,7 +2,7 @@
   "docsRoot": "https://docs.copilotkit.ai/vue/claude-sdk-typescript",
   "syncedAt": "2026-11-12",
   "method": "GET <page-url>.md (markdown endpoint)",
-  "pages": 42,
+  "pages": 50,
   "files": [
     "vue__claude-sdk-typescript__auth.md",
     "vue__claude-sdk-typescript__backend_ag-ui.md",
@@ -45,7 +45,15 @@
     "vue__claude-sdk-typescript__shared-state_agent-readonly.md",
     "vue__claude-sdk-typescript__shared-state_rendering-in-app.md",
     "vue__claude-sdk-typescript__threads-lifecycle.md",
-    "claude-sdk-typescript__generative-ui__components.md"
+    "claude-sdk-typescript__generative-ui__components.md",
+    "claude-sdk-typescript__generative-ui__components__surfaces.md",
+    "claude-sdk-typescript__generative-ui__components__catalogs.md",
+    "claude-sdk-typescript__generative-ui__components__standard-catalog.md",
+    "claude-sdk-typescript__generative-ui__components__state-and-actions.md",
+    "claude-sdk-typescript__generative-ui__components__theming.md",
+    "claude-sdk-typescript__generative-ui__components__transports.md",
+    "claude-sdk-typescript__generative-ui__components__markdown-mode.md",
+    "claude-sdk-typescript__generative-ui__components__from-a2ui.md"
   ],
   "notFound": {
     "built-in-agent/server-tools": 404,

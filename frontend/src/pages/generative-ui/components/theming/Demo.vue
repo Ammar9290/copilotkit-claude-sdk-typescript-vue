@@ -1,43 +1,39 @@
 <script setup lang="ts">
 /**
- * Theming: the Vue tab's provider sample, plus "Colors for each mode" (`dark`).
- * Dark mode follows the `.dark` class the page's index.html snippet toggles;
- * this harness toggles it from `prefers-color-scheme` in the same way.
+ * Theming (React docs page, Vue tab): ThemedProvider.vue (`theme` on the provider), the page's
+ * index.html dark-mode script and its `.a2ui-surface` CSS. CHANGED: the index.html script is run
+ * here, for this route's lifetime only, because the harness app's index.html serves every route.
+ * CHANGED: runtime-url "/api/copilotkit" is this repo's own runtime (:8550) and the chat talks to its
+ * Claude agent "gen-ui-theming" — React precedent: its sub-pages use its own runtime /api/copilotkit.
  */
 import { onBeforeUnmount } from "vue";
-import { CopilotChat, CopilotKitProvider } from "@copilotkit/vue/v2";
-import { standardUI, type GenerativeUITheme } from "@copilotkit/vue/v2/generative-ui";
+import { CopilotChat } from "@copilotkit/vue/v2";
 import DemoFrame from "@/components/DemoFrame.vue";
-import { INSPECTOR_ENABLED } from "@/lib/runtime";
+import ThemedProvider from "./ThemedProvider.vue";
 
-// [!code highlight:9]
-const theme: GenerativeUITheme = {
-  "--a2ui-color-accent": "#d97706",
-  "--a2ui-font-family": "Inter, sans-serif",
-  "--a2ui-radius-md": "10px",
-  dark: {
-    "--a2ui-color-panel": "#1f2937",
-    "--a2ui-color-surface": "#111827",
-  },
-};
-
-// The page's index.html script, scoped to this demo's lifetime.
+// The page's index.html <script>, verbatim inside the IIFE body.
 const media = matchMedia("(prefers-color-scheme: dark)");
 const apply = () => document.documentElement.classList.toggle("dark", media.matches);
 apply();
 media.addEventListener("change", apply);
 onBeforeUnmount(() => {
-  media.removeEventListener("change", apply);
-  document.documentElement.classList.remove("dark");
+  media.removeEventListener("change", apply); // ADDED: undo on leaving the route
 });
 </script>
 
 <template>
   <DemoFrame parent-path="/generative-ui/components/theming" subtitle="agent: gen-ui-theming · accent #d97706">
-    <CopilotKitProvider runtime-url="/api/copilotkit" :generativeUI="{ ui: standardUI, theme }" :enable-inspector="INSPECTOR_ENABLED">
+    <ThemedProvider>
       <div style="height: 100%">
         <CopilotChat agent-id="gen-ui-theming" />
       </div>
-    </CopilotKitProvider>
+    </ThemedProvider>
   </DemoFrame>
 </template>
+
+<style>
+/* "Set variables in CSS", verbatim. */
+.a2ui-surface {
+  --a2ui-color-accent: #d97706;
+}
+</style>

@@ -1,5 +1,5 @@
 /**
- * The page imports `useCartStore` from "./cart-store" without publishing it
+ * ADDED: NOT DOC CODE. The page imports `useCartStore` from "./cart-store" without publishing it
  * (it reads like Pinia). A module-level reactive object is the smallest stand-in.
  */
 import { reactive } from "vue";

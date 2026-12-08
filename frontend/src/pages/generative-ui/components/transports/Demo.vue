@@ -3,12 +3,15 @@
  * Transports: the page's three Vue provider samples — tool transport (the
  * default), markdown transport, and "Only some agents" (`agentIds`) — behind a
  * switch. The provider remounts on change so each config starts clean.
+ * The runtime snippet (`generativeUI: true`) is not set: left out, the runtime adds render_ui for every
+ * run that carries a tool-transport catalog, which is what the page says.
+ * CHANGED: runtime-url "/api/copilotkit" is this repo's own runtime (:8550) and the chat talks to its
+ * Claude agent "gen-ui-transports" — React precedent: its sub-pages use its own runtime /api/copilotkit.
  */
 import { computed, ref } from "vue";
 import { CopilotChat, CopilotKitProvider } from "@copilotkit/vue/v2";
 import { standardUI } from "@copilotkit/vue/v2/generative-ui";
 import DemoFrame from "@/components/DemoFrame.vue";
-import { INSPECTOR_ENABLED } from "@/lib/runtime";
 
 const mode = ref<"tool" | "markdown" | "other-agent-only">("tool");
 
@@ -36,7 +39,7 @@ const generativeUI = computed(() => {
         <code class="text-slate-500">:generativeUI="{{ JSON.stringify({ ...generativeUI, ui: 'standardUI' }) }}"</code>
       </div>
       <div class="min-h-0 flex-1">
-        <CopilotKitProvider :key="mode" runtime-url="/api/copilotkit" :generativeUI="generativeUI" :enable-inspector="INSPECTOR_ENABLED">
+        <CopilotKitProvider :key="mode" runtime-url="/api/copilotkit" :generativeUI="generativeUI">
           <CopilotChat agent-id="gen-ui-transports" />
         </CopilotKitProvider>
       </div>

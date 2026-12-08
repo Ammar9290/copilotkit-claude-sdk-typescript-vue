@@ -247,3 +247,33 @@ export const runAuthAction: PageActionHandler = async (page, config) => {
   await clickOn(page, page.locator('button:text-is("No token")'), '"No token"');
   await sleep(2500);
 };
+
+/**
+ * ADDED (2026-12-08): the Components and surfaces sub-pages (React docs page, Vue tab). Their doc
+ * components carry no test ids, so each check reads the DOM the engine itself stamps
+ * (`data-generative-ui-surface` page targets, `.a2ui-surface` standard surfaces) or a marker the
+ * harness added (`in-cart`, `airport`). A reply may be a surface with no prose (see above).
+ */
+export const runComponentsSurfacesPageAction = promptThenExpect(
+  '[data-generative-ui-surface] article',
+  'The #featured page target never swapped in a ProductGrid of ProductCards',
+  150000,
+);
+export const runComponentsCatalogsAction = promptThenExpect('article img', 'No catalog ProductCard rendered', 150000);
+export const runComponentsTableAction = promptThenExpect('table', 'No standard-catalog Table rendered', 150000);
+export const runComponentsA2uiSurfaceAction = promptThenExpect('.a2ui-surface', 'No A2UI surface rendered', 150000);
+export const runComponentsFromA2uiAction = promptThenExpect('[data-testid="airport"]', 'No converted Airport component rendered', 150000);
+/** State and actions: a ProductCard with its bound inCart renders; Add to cart must change the page's cart. */
+export const runComponentsStateAndActionsAction: PageActionHandler = async (page, config) => {
+  const base = await sendPrompt(page, config.prompt);
+  const button = 'article:has([data-testid="in-cart"]) button';
+  await expectVisible(page, button, 'No ProductCard with an "Add to cart" button rendered', 150000);
+  await finishTurn(page, waitOf(config), base);
+  await clickOn(page, page.locator(button).last(), '"Add to cart"');
+  await sleep(1500);
+  const count = (await page.locator('[data-testid="cart-count"]').innerText()).trim();
+  if (count === '0') throw new Error('useGenerativeUIFunction("addToCart") never changed the cart');
+  const inCart = (await page.locator('[data-testid="in-cart"]').last().innerText()).trim();
+  if (inCart.endsWith(' 0')) throw new Error(`The bound inCart prop did not follow the cart (${inCart})`);
+  await restOn(page, page.locator('[data-testid="in-cart"]').last(), 2000);
+};

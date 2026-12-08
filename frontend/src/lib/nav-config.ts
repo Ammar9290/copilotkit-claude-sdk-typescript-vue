@@ -310,10 +310,11 @@ export const NAV: NavGroup[] = [
         ),
       },
       {
+        // CHANGED (2026-12-08, owner's request): rebuilt from the React docs page's Vue tab (React sidebar).
         path: "/generative-ui/components/surfaces",
         offNav: true,
         title: "Surfaces",
-        docPath: "generative-ui/components/surfaces",
+        docPath: "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces",
         summary:
           "A page target: `GenerativeUISurface id=\"featured\"` with a description, a component allow-list, and an error-boundary fallback on the provider.",
         status: "broken",
@@ -328,15 +329,21 @@ export const NAV: NavGroup[] = [
         },
         sources: P(
           "/generative-ui/components/surfaces",
-          "frontend/src/pages/generative-ui/components/surfaces/FeaturedProducts.vue",
-          "frontend/src/pages/generative-ui/components/_shared/shop-ui.ts",
+          "frontend/src/pages/generative-ui/components/_shared/components/FeaturedProducts.vue",
+          "frontend/src/pages/generative-ui/components/_shared/components/ProductRecommendations.vue",
+          "frontend/src/pages/generative-ui/components/_shared/ShopProvider.vue",
+          "frontend/src/pages/generative-ui/components/_shared/components/RetryFallback.vue",
+          "frontend/src/pages/generative-ui/components/_shared/components/ProductRow.vue",
+          "frontend/src/pages/generative-ui/components/_shared/product.ts",
+          "frontend/src/pages/generative-ui/components/_shared/ProductsContext.vue",
         ),
       },
       {
+        // CHANGED (2026-12-08, owner's request): rebuilt from the React docs page's Vue tab (React sidebar).
         path: "/generative-ui/components/catalogs",
         offNav: true,
         title: "Catalogs",
-        docPath: "generative-ui/components/catalogs",
+        docPath: "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/catalogs",
         summary:
           "A custom `createGenerativeUI` catalog (`acme/shop@1`: ProductGrid + ProductCard) extended with `standardUI`, and the exported A2UI catalog JSON.",
         status: "working",
@@ -348,13 +355,23 @@ export const NAV: NavGroup[] = [
           expect: "Our own Vue ProductCard components render in the chat inside a ProductGrid.",
           fail: "Standard-catalog cards or plain text instead of the custom components.",
         },
-        sources: P("/generative-ui/components/catalogs", "frontend/src/pages/generative-ui/components/_shared/shop-ui.ts"),
+        sources: P(
+          "/generative-ui/components/catalogs",
+          "frontend/src/pages/generative-ui/components/_shared/shop-ui.ts",
+          "frontend/src/pages/generative-ui/components/_shared/components/ProductGrid.vue",
+          "frontend/src/pages/generative-ui/components/_shared/components/ProductCard.vue",
+          "frontend/src/pages/generative-ui/components/catalogs/app-ui.ts",
+          "frontend/src/pages/generative-ui/components/catalogs/export-catalog.ts",
+          "frontend/src/pages/generative-ui/components/catalogs/panel-ui.ts",
+          "frontend/src/pages/generative-ui/components/catalogs/typed-component.ts",
+        ),
       },
       {
+        // CHANGED (2026-12-08, owner's request): rebuilt from the React docs page's Vue tab (React sidebar).
         path: "/generative-ui/components/standard-catalog",
         offNav: true,
         title: "Standard Catalog",
-        docPath: "generative-ui/components/standard-catalog",
+        docPath: "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/standard-catalog",
         summary:
           "`standardUI` extended with an override (`Card` → our `MyCard`) and with `Map`, `Video` and `HtmlView` dropped via `standardUI.omit`.",
         status: "working",
@@ -366,13 +383,21 @@ export const NAV: NavGroup[] = [
           expect: "The card renders with our rounded, shadowed `MyCard` chrome instead of the default Card.",
           fail: "The default standard Card styling appears — the override did not apply.",
         },
-        sources: P("/generative-ui/components/standard-catalog", "frontend/src/pages/generative-ui/components/standard-catalog/MyCard.vue"),
+        sources: P(
+          "/generative-ui/components/standard-catalog",
+          "frontend/src/pages/generative-ui/components/standard-catalog/StandardProvider.vue",
+          "frontend/src/pages/generative-ui/components/standard-catalog/extend-ui.ts",
+          "frontend/src/pages/generative-ui/components/standard-catalog/omit-ui.ts",
+          "frontend/src/pages/generative-ui/components/standard-catalog/override-ui.ts",
+          "frontend/src/pages/generative-ui/components/standard-catalog/MyCard.vue",
+        ),
       },
       {
+        // CHANGED (2026-12-08, owner's request): rebuilt from the React docs page's Vue tab (React sidebar).
         path: "/generative-ui/components/state-and-actions",
         offNav: true,
         title: "State and actions",
-        docPath: "generative-ui/components/state-and-actions",
+        docPath: "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/state-and-actions",
         summary:
           "Live app state bound into components (`state` + `bind` + `useGenerativeUIState`) and a click that runs app code (`functions` + `useGenerativeUIFunction`).",
         status: "broken",
@@ -386,16 +411,21 @@ export const NAV: NavGroup[] = [
           fail: "The button is missing (no `onAddToCart`) or the cart never changes.",
         },
         sources: P(
-          "/generative-ui/components/state-and-actions", "frontend/src/pages/generative-ui/components/state-and-actions/Bindings.vue",
+          "/generative-ui/components/state-and-actions",
           "frontend/src/pages/generative-ui/components/state-and-actions/shop-ui.ts",
+          "frontend/src/pages/generative-ui/components/state-and-actions/CartState.vue",
+          "frontend/src/pages/generative-ui/components/state-and-actions/CartActions.vue",
           "frontend/src/pages/generative-ui/components/state-and-actions/ProductCard.vue",
+          "frontend/src/pages/generative-ui/components/state-and-actions/CheckoutForm.vue",
+          "frontend/src/pages/generative-ui/components/state-and-actions/cart-store.ts",
         ),
       },
       {
+        // CHANGED (2026-12-08, owner's request): rebuilt from the React docs page's Vue tab (React sidebar).
         path: "/generative-ui/components/theming",
         offNav: true,
         title: "Theming",
-        docPath: "generative-ui/components/theming",
+        docPath: "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/theming",
         summary: "A `GenerativeUITheme` (accent, font, radius, per-mode colors) passed on the provider.",
         status: "working",
         hasDemo: true,
@@ -406,13 +436,18 @@ export const NAV: NavGroup[] = [
           expect: "The generated surface uses the amber accent (#d97706) and 10px radius.",
           fail: "Default blue accent — the theme variables did not apply.",
         },
-        sources: P("/generative-ui/components/theming"),
+        sources: P(
+          "/generative-ui/components/theming",
+          "frontend/src/pages/generative-ui/components/theming/ThemedProvider.vue",
+          "frontend/src/pages/generative-ui/components/theming/theme.ts",
+        ),
       },
       {
+        // CHANGED (2026-12-08, owner's request): rebuilt from the React docs page's Vue tab (React sidebar).
         path: "/generative-ui/components/transports",
         offNav: true,
         title: "Transports",
-        docPath: "generative-ui/components/transports",
+        docPath: "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/transports",
         summary: "The tool transport and the markdown transport, switchable live, with the `agentIds` limit.",
         status: "working",
         hasDemo: true,
@@ -423,13 +458,16 @@ export const NAV: NavGroup[] = [
           expect: "Tool mode: a `render_ui` tool call draws the slider. Markdown mode: the slider arrives as an ```a2ui fence in the reply and renders inline.",
           fail: "Raw JSON or a fenced code block shows instead of UI.",
         },
-        sources: P("/generative-ui/components/transports"),
+        sources: P(
+          "/generative-ui/components/transports",
+        ),
       },
       {
+        // CHANGED (2026-12-08, owner's request): rebuilt from the React docs page's Vue tab (React sidebar).
         path: "/generative-ui/components/markdown-mode",
         offNav: true,
         title: "Markdown Mode",
-        docPath: "generative-ui/components/markdown-mode",
+        docPath: "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/markdown-mode",
         summary: "`transport: 'markdown'` — the agent writes ```a2ui blocks inside its text reply and they render where they appear.",
         status: "working",
         hasDemo: true,
@@ -440,13 +478,17 @@ export const NAV: NavGroup[] = [
           expect: "Prose, then an interactive slider surface inline, then more prose.",
           fail: "The ```a2ui fence prints as a code block.",
         },
-        sources: P("/generative-ui/components/markdown-mode"),
+        sources: P(
+          "/generative-ui/components/markdown-mode",
+          "frontend/src/pages/generative-ui/components/markdown-mode/App.vue",
+        ),
       },
       {
+        // CHANGED (2026-12-08, owner's request): rebuilt from the React docs page's Vue tab (React sidebar).
         path: "/generative-ui/components/from-a2ui",
         offNav: true,
         title: "Adopt from A2UI",
-        docPath: "generative-ui/components/from-a2ui",
+        docPath: "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/from-a2ui",
         summary:
           "The page's “after” state: a custom A2UI catalog (Airport, Arrow) converted to `createGenerativeUI` extending `standardUI`, no runtime `a2ui` option.",
         status: "working",
@@ -458,7 +500,12 @@ export const NAV: NavGroup[] = [
           expect: "Two Airport components with an Arrow between them render in the chat.",
           fail: "Text only — the custom components were not offered to the agent.",
         },
-        sources: P("/generative-ui/components/from-a2ui", "frontend/src/pages/generative-ui/components/from-a2ui/app-ui.ts"),
+        sources: P(
+          "/generative-ui/components/from-a2ui",
+          "frontend/src/pages/generative-ui/components/from-a2ui/app-ui.ts",
+          "frontend/src/pages/generative-ui/components/from-a2ui/Airport.vue",
+          "frontend/src/pages/generative-ui/components/from-a2ui/Arrow.vue",
+        ),
       },
       {
         path: "/generative-ui/a2ui",

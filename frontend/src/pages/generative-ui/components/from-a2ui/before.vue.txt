@@ -1,0 +1,13 @@
+<!-- Adopt from A2UI, "Before and after" (Vue tab), the "Before" provider — the migration's starting point, not run. -->
+<CopilotKitProvider runtime-url="/api/copilotkit" :a2ui="{ catalog: vueBasicCatalog }">
+
+// Runtime, before
+const runtime = new CopilotRuntime({
+  agents,
+  a2ui: { injectA2UITool: false, agents: ["shop"] },
+});
+
+// Runtime, after
+// Nothing: a run that carries a catalog gets the render_ui tool and the guide.
+// To force or limit it: generativeUI: true, or generativeUI: { agents: ["shop"] }.
+const runtime = new CopilotRuntime({ agents });

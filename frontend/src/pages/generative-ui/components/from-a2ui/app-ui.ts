@@ -1,4 +1,4 @@
-/** "Convert a custom catalog" — the Vue tab's "After", verbatim. */
+/** "Convert a custom catalog" — the Vue tab's "After", verbatim (z imported: the snippet uses it). */
 import { z } from "zod";
 import { createGenerativeUI, standardUI } from "@copilotkit/vue/v2/generative-ui";
 import Airport from "./Airport.vue";
