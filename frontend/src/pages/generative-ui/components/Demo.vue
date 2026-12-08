@@ -1,22 +1,16 @@
 <script setup lang="ts">
 /**
- * Components and surfaces — the Vue tab's `src/App.vue`: the standard catalog
- * on the provider and a plain chat. The chart and map plugins are registered
- * in `src/main.ts`, as the page's second `main.ts` shows.
+ * CHANGED (2026-12-08): Components and surfaces is built from the React docs page's Vue tab in its
+ * own Vite app, frontend-genui/ (:5191): the tab's src/main.ts and src/App.vue are the app's root,
+ * and its server.ts (BuiltInAgent + TanStack AI) is the runtime (:8552). This route only forwards there.
  */
-import { CopilotChat, CopilotKitProvider } from "@copilotkit/vue/v2";
-import { standardUI } from "@copilotkit/vue/v2/generative-ui";
 import DemoFrame from "@/components/DemoFrame.vue";
-import { INSPECTOR_ENABLED } from "@/lib/runtime";
+
+if (typeof window !== "undefined") window.location.replace("http://localhost:5191/");
 </script>
 
 <template>
-  <DemoFrame parent-path="/generative-ui/components" subtitle="agent: gen-ui-components · standardUI">
-    <!-- [!code highlight:4] -->
-    <CopilotKitProvider runtime-url="/api/copilotkit" :generativeUI="{ ui: standardUI }" :enable-inspector="INSPECTOR_ENABLED">
-      <div style="height: 100%">
-        <CopilotChat agent-id="gen-ui-components" />
-      </div>
-    </CopilotKitProvider>
+  <DemoFrame parent-path="/generative-ui/components" subtitle="runs in frontend-genui/ (:5191)">
+    <p class="p-4 text-sm">This demo runs in <code>frontend-genui/</code> (:5191).</p>
   </DemoFrame>
 </template>

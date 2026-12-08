@@ -108,6 +108,8 @@ export const PROJECT: ProjectConfig = {
 
 /** Absolute doc URL for a page's `docPath`. */
 export function docUrlFor(docPath: string): string {
+  // ADDED (2026-12-08): a page outside docBaseUrl (Components and surfaces, React sidebar) gives a full URL.
+  if (/^https?:\/\//.test(docPath)) return docPath;
   return `${PROJECT.docBaseUrl.replace(/\/$/, '')}/${docPath.replace(/^\//, '')}`;
 }
 

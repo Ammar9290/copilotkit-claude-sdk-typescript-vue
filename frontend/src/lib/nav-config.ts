@@ -285,22 +285,29 @@ export const NAV: NavGroup[] = [
     title: "Generative UI · Declarative",
     routes: [
       {
+        // CHANGED (2026-12-08, owner's request): the React docs page (React sidebar) carries the Vue tab;
+        // rebuilt from that tab as its own Vite app, frontend-genui/ (:5191), with the page's own
+        // server.ts runtime (BuiltInAgent + TanStack AI, :8552). The demo route forwards there.
         path: "/generative-ui/components",
         offNav: true,
         title: "Components and surfaces",
-        docPath: "generative-ui/components",
+        docPath: "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components",
         summary:
-          "The Vue tab's setup: `:generativeUI=\"{ ui: standardUI }\"` on the provider, plus the chart and map plugins, so the agent draws standard-catalog UI in the chat.",
-        status: "working",
+          "The Vue tab's setup, verbatim in its own app: `:generativeUI=\"{ ui: standardUI }\"` on the provider, the chart and map plugins, and the page's BuiltInAgent runtime (TanStack AI, gpt-6-luna).",
+        status: "broken",
+        statusNote: "Every run fails in the page's server.ts: chat() is called without a threadId (\"chat() needs a threadId\", @tanstack/ai 1.11.0), so no reply and no table (FINDINGS.md #3).",
         hasDemo: true,
-        agentId: "gen-ui-components",
-        runtimePath: "/api/copilotkit",
         tryIt: {
           prompts: ["Compare the Starter, Team, and Enterprise plans in a table"],
           expect: "A rendered table (not markdown) appears in the chat, built from standard-catalog components.",
           fail: "A plain-text or markdown table — the agent never called `render_ui`.",
         },
-        sources: P("/generative-ui/components", "frontend/src/main.ts"),
+        sources: P(
+          "/generative-ui/components",
+          "frontend-genui/src/main.ts",
+          "frontend-genui/src/App.vue",
+          "frontend-genui/server.ts",
+        ),
       },
       {
         path: "/generative-ui/components/surfaces",

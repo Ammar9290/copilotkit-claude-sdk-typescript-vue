@@ -6,12 +6,15 @@ const loaders: Record<string, () => Promise<unknown>> = {
   ...import.meta.glob("../**/*.{vue,ts,css}", { query: "?raw", import: "default" }),
   ...import.meta.glob("../../../backend/src/**/*.ts", { query: "?raw", import: "default" }),
   ...import.meta.glob("../../{package.json,vite.config.ts,index.html}", { query: "?raw", import: "default" }),
+  // ADDED (2026-12-08): Components and surfaces runs in its own app, frontend-genui/.
+  ...import.meta.glob("../../../frontend-genui/{server.ts,src/*.{vue,ts}}", { query: "?raw", import: "default" }),
 };
 
 /** Map a repo-relative path ("frontend/src/…") to its glob key. */
 function keyFor(file: string): string | undefined {
   if (file.startsWith("frontend/src/")) return `../${file.slice("frontend/src/".length)}`;
   if (file.startsWith("backend/")) return `../../../${file}`;
+  if (file.startsWith("frontend-genui/")) return `../../../${file}`; // ADDED (2026-12-08)
   if (file.startsWith("frontend/")) return `../../${file.slice("frontend/".length)}`;
   return undefined;
 }

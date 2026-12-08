@@ -364,6 +364,26 @@ export const PAGES = definePages([
     "extraTabs": [],
     "prompt": "Research, draft, then critique a short article on why Vue's reactivity system is useful for building UIs.",
     "waitAfterPromptMs": 8000
+  },
+  // ADDED (2026-12-08, owner's request): the React docs page's Vue tab, built in its own Vite app,
+  // frontend-genui/ (:5191, the page's server.ts on :8552); the demo route forwards there.
+  // docStorage opens the docs page on its Vue tab (the site's persisted "frontend_framework" choice).
+  {
+    "id": "generative-ui-components",
+    "name": "Components and surfaces",
+    "videoName": "ComponentsAndSurfaces",
+    "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components",
+    "route": "generative-ui/components",
+    "ideFile": "frontend-genui/src/App.vue",
+    "startLine": 1,
+    "endLine": 16,
+    "extraTabs": [
+      { "filePath": "frontend-genui/src/main.ts", "startLine": 1, "endLine": 7 },
+      { "filePath": "frontend-genui/server.ts", "startLine": 1, "endLine": 38 }
+    ],
+    "prompt": "Compare the Starter, Team, and Enterprise plans in a table",
+    "waitAfterPromptMs": 4000,
+    "docStorage": { "frontend_framework": "vue" }
   }
 ]);
 

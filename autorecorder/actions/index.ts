@@ -93,6 +93,8 @@ export const READY_OPTIONS: Record<string, Partial<ReadyOptions>> = {
   'custom-look-and-feel-slots': { inputSelector: '[data-testid="custom-welcome"] button' },
   'custom-look-and-feel-headless-ui': { inputSelector: HEADLESS_INPUT },
   'programmatic-control': { inputSelector: '[data-testid="run-agent"]' },
+  // ADDED (2026-12-08): Components and surfaces runs in frontend-genui/ (:5191) on the page's own runtime (:8552).
+  'generative-ui-components': { warmPaths: ['http://localhost:8552/api/copilotkit/info'] },
 };
 
 /** Title of this repo's frontend (frontend/index.html). */
@@ -106,6 +108,11 @@ const HARNESS_TITLE = 'Claude Agent SDK (TypeScript) + Vue';
  */
 async function assertThisHarnessDemo(page: Page, config: PageRecordConfig): Promise<void> {
   await page.waitForLoadState('domcontentloaded');
+  // ADDED (2026-12-08): Components and surfaces forwards to its own app, frontend-genui/ (:5191).
+  if (config.id === 'generative-ui-components') {
+    await page.waitForURL(/localhost:5191\//, { timeout: 30000 });
+    return;
+  }
   const { title, path, hasSidebar } = await page.evaluate(() => ({
     title: document.title,
     path: location.pathname,

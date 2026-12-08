@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/vue/claude-sdk-typescript (Vue selected, agent built with the Claude Agent SDK in TypeScript), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/vue` 1.90.2, `@copilotkit/runtime` 1.87.0, `@ag-ui/claude-agent-sdk` 0.0.9, `@anthropic-ai/claude-agent-sdk` 0.3.306, `@ag-ui/client` 1.0.2, `vue` 3.5 · Claude agents on the doc's `claude-sonnet-4-6` (`CLAUDE_MODEL`); the model-router BuiltInAgent on `gpt-6-luna` · Node 24.19.0, npm 11.17.0 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/vue` 1.91.0, `@copilotkit/runtime` 1.91.0, `@ag-ui/claude-agent-sdk` 0.0.9, `@anthropic-ai/claude-agent-sdk` 0.3.306, `@ag-ui/client` 1.0.5, `vue` 3.5 · Claude agents on the doc's `claude-sonnet-4-6` (`CLAUDE_MODEL`); the model-router BuiltInAgent on `gpt-6-luna` · Node 24.19.0, npm 11.17.0 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `vite` and normal use of the page)
 
@@ -13,6 +13,12 @@ Stack: `@copilotkit/vue` 1.90.2, `@copilotkit/runtime` 1.87.0, `@ag-ui/claude-ag
 ### [Shared State](https://docs.copilotkit.ai/vue/claude-sdk-typescript/shared-state)
 **#2 `set_notes` never writes state: the write-back expects the bare tool name but the adapter emits it with the `mcp__` prefix.**
 - **Result:** CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit); previously ✅ (new break, confirmed by two probe runs).
+
+### [Components and surfaces](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components)
+**#3 Every run fails in the Vue tab's runtime (`server.ts`): `chat()` is called without a `threadId`, so the agent never replies and no table renders.**
+- **Doc:** step 2, Vue tab: the BuiltInAgent factory calls `chat({ adapter: openaiText("gpt-6-luna"), messages, systemPrompts, tools, abortController })` from `@tanstack/ai`, with no `threadId`. Page reached from the React sidebar (Generative UI); built in `frontend-genui/` from the Vue tab.
+- **Error:** runtime log, every run: `Agent execution failed: Error: chat() needs a threadId. Pass a non-empty string, for example the id of the conversation.` (`@tanstack/ai` 1.11.0, `@copilotkit/runtime` 1.91.0).
+- **Result:** after "Compare the Starter, Team, and Enterprise plans in a table" the chat shows only the user message; nothing on screen says the run failed. Probe failed 2/2 (2026-12-08).
 
 ## Minor notes
 - Quickstart: the page registers `BuiltInAgent`; its own "Already have an agent?" callout sends readers to wire an existing agent instead, so the runtime registers an `HttpAgent` per Claude agent.

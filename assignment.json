@@ -4,11 +4,11 @@
   "repo": "copilotkit-claude-sdk-typescript-vue",
   "docBase": "https://docs.copilotkit.ai/vue/claude-sdk-typescript/",
   "versions": {
-    "@copilotkit/vue": "1.90.2",
-    "@copilotkit/runtime": "1.87.0",
+    "@copilotkit/vue": "1.91.0",
+    "@copilotkit/runtime": "1.91.0",
     "@ag-ui/claude-agent-sdk": "0.0.9",
     "@anthropic-ai/claude-agent-sdk": "0.3.306",
-    "@ag-ui/client": "1.0.2",
+    "@ag-ui/client": "1.0.5",
     "vue": "3.5"
   },
   "testedContext": {
@@ -443,6 +443,25 @@
           "loom": null
         }
       ]
+    },
+    {
+      "id": "generative-ui-components",
+      "label": "Components and surfaces",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        3
+      ],
+      "notes": [
+        "Issue: every run fails in the tab's server.ts: chat() is called without a threadId (\"chat() needs a threadId\", @tanstack/ai 1.11.0), so the agent never replies and no table renders. Probe failed 2/2 (2026-12-08).",
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components (React sidebar) carries Vue tab code; built from that tab."
+      ],
+      "probed": true,
+      "links": []
     },
     {
       "id": "backend-copilot-runtime",

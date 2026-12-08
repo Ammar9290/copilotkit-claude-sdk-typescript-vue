@@ -1,0 +1,28 @@
+{
+  "name": "frontend-genui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "//": "HARNESS: own Vite app for the Components and surfaces page (React docs page, Vue tab): its main.ts, App.vue and server.ts as the tab gives them, apart from frontend/ so the page's root App.vue and plugins stay its own. Deps = Vite vue-ts scaffold + the page's install lines.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "runtime": "tsx server.ts"
+  },
+  "dependencies": {
+    "@copilotkit/runtime": "^1.91.0",
+    "@copilotkit/vue": "^1.91.0",
+    "@tanstack/ai": "^1.11.0",
+    "@tanstack/ai-openai": "^1.2.1",
+    "chart.js": "^4.6.3",
+    "maplibre-gl": "^5.24.1",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.4.1"
+  }
+}
