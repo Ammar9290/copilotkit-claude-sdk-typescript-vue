@@ -20,8 +20,10 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 
 - Ports (never 3000 / 8000):
   - **5190**: frontend (Vite; doc: 5173, via --port / VITE_PORT); proxies /api and /harness to 8550, /agent to 8551
+  - **5191**: Vite for frontend-genui/ (Components and surfaces page only (React-sidebar page, Vue tab, own app); doc: 5173)
   - **8550**: Copilot Runtime (backend/src/runtime-server.ts; doc: 8200, via PORT): /api/copilotkit and the per-page runtimes
   - **8551**: Claude Agent SDK agent server (backend/src/agent-server.ts; doc: 8000, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id
+  - **8552**: Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI
 - Keys: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Two backend Node processes (backend/src/runtime-server.ts and backend/src/agent-server.ts); the Vite app reaches the runtime through its dev proxy.
 - The Claude agents run on the doc's Claude model (CLAUDE_MODEL, default claude-sonnet-4-6); the model-router page's BuiltInAgent runs on gpt-6-luna.
