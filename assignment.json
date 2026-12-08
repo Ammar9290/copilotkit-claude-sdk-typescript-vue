@@ -475,7 +475,7 @@
       "findings": [],
       "notes": [
         "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces (React sidebar) carries Vue tab code; built from that tab.",
-        "Local probe 2/2 pass (2026-12-08), on this repo's runtime (:8550) and Claude agents."
+        "Local probe 2/2 pass (2026-12-08; 3 of 4 runs overall: in the other the agent drew the grid in the chat, not the #featured target), on this repo's runtime (:8550) and Claude agents."
       ],
       "probed": true,
       "links": []
