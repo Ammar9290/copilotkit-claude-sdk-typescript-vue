@@ -471,11 +471,14 @@
       "child": true,
       "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
+      "status": "❌",
+      "findings": [
+        4
+      ],
       "notes": [
         "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces (React sidebar) carries Vue tab code; built from that tab.",
-        "Local probe 2/2 pass (2026-12-08; 3 of 4 runs overall: in the other the agent drew the grid in the chat, not the #featured target), on this repo's runtime (:8550) and Claude agents."
+        "Local probe 2/2 pass (2026-12-08; 3 of 4 runs overall: in the other the agent drew the grid in the chat, not the #featured target), on this repo's runtime (:8550) and Claude agents.",
+        "Issue: the agent replies that it shows the shoes, but #featured never gets a ProductGrid (CI probe 2/2 fail, 2026-12-08; FINDINGS #4)."
       ],
       "probed": true,
       "links": []

@@ -20,6 +20,11 @@ Stack: `@copilotkit/vue` 1.91.0, `@copilotkit/runtime` 1.91.0, `@ag-ui/claude-ag
 - **Error:** runtime log, every run: `Agent execution failed: Error: chat() needs a threadId. Pass a non-empty string, for example the id of the conversation.` (`@tanstack/ai` 1.11.0, `@copilotkit/runtime` 1.91.0).
 - **Result:** after "Compare the Starter, Team, and Enterprise plans in a table" the chat shows only the user message; nothing on screen says the run failed. Probe failed 2/2 (2026-12-08).
 
+### [Surfaces](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces)
+**#4 The agent says it shows the shoes, but nothing renders in the page's `featured` target.**
+- **Doc:** Vue tab: a `featured` page target the agent fills with a `ProductGrid` of `ProductCard`s; the catalog's `ProductCard` copies its values "from a product of a tool result", but the page gives the agent no product tool or data.
+- **Result:** "show me cheap running shoes" gets the reply "Here are the most affordable running shoes from our collection:" and `#featured` never swaps in a `ProductGrid` (waited 150s for `[data-generative-ui-surface]`). CI probe failed 2/2 and the recording failed (2026-12-08); local probes had passed 3 of 4 (new break, confirmed by two probe runs).
+
 ## Minor notes
 - Quickstart: the page registers `BuiltInAgent`; its own "Already have an agent?" callout sends readers to wire an existing agent instead, so the runtime registers an `HttpAgent` per Claude agent.
 - Governed Action Approval UI: the page's `useInterrupt` panel never fires with `ClaudeAgentAdapter` (no runtime interrupts); the `useHumanInTheLoop` approval card works (team QA doc: working).
