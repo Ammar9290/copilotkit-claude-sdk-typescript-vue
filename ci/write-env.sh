@@ -13,3 +13,10 @@ add() { # name, warning
 add ANTHROPIC_API_KEY "the servers start, but every Claude agent call fails"
 add OPENAI_API_KEY "the model-router page's BuiltInAgent fails"
 add CPK_INTELLIGENCE_API_KEY "the Threads pages run on the in-memory runner"
+
+# HARNESS (owner decision 2026-12-09): run every Claude agent on Sonnet 5.5 to cut API cost.
+# Set through the docs' own model variables (CLAUDE_MODEL / ANTHROPIC_MODEL and the subagent ones);
+# no doc code is changed. Unset these lines to go back to each page's default model.
+for f in backend/.env; do
+  printf 'CLAUDE_MODEL=claude-sonnet-5-5\nCLAUDE_SUBAGENT_MODEL=claude-sonnet-5-5\nANTHROPIC_MODEL=claude-sonnet-5-5\nANTHROPIC_SUBAGENT_MODEL=claude-sonnet-5-5\nSUBAGENTS_MODEL=claude-sonnet-5-5\n' >> "$f"
+done
