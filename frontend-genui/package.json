@@ -10,8 +10,8 @@
     "runtime": "tsx server.ts"
   },
   "dependencies": {
-    "@copilotkit/runtime": "^1.91.0",
-    "@copilotkit/vue": "^1.91.0",
+    "@copilotkit/runtime": "^1.92.0",
+    "@copilotkit/vue": "^1.92.0",
     "@tanstack/ai": "^1.11.0",
     "@tanstack/ai-openai": "^1.2.1",
     "chart.js": "^4.6.3",

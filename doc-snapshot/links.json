@@ -1,6 +1,6 @@
 {
  "root": "vue/claude-sdk-typescript",
- "savedAt": "2026-12-07",
+ "savedAt": "2026-12-09",
  "pages": {
   "/vue/claude-sdk-typescript/webmcp": [
    "/vue/claude-sdk-typescript/frontend-tools"
@@ -54,6 +54,7 @@
    "/vue/claude-sdk-typescript/backend/runtime-endpoints",
    "/vue/claude-sdk-typescript/frontend-tools",
    "/vue/claude-sdk-typescript/headless-threads",
+   "/vue/claude-sdk-typescript/intelligence/learned-skills",
    "/vue/claude-sdk-typescript/intelligence/overview",
    "/vue/claude-sdk-typescript/intelligence/quickstart",
    "/vue/claude-sdk-typescript/learning",

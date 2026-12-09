@@ -1,6 +1,6 @@
 {
  "root": "vue/claude-sdk-typescript",
- "savedAt": "2026-12-07",
+ "savedAt": "2026-12-09",
  "pages": [
   {
    "url": "/vue/claude-sdk-typescript",
@@ -48,16 +48,6 @@
    "group": "Basics > Chat"
   },
   {
-   "url": "/vue/claude-sdk-typescript/custom-look-and-feel/slots",
-   "name": "Slots (Subcomponents)",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
-   "url": "/vue/claude-sdk-typescript/custom-look-and-feel/headless-ui",
-   "name": "Fully Headless UI",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
    "url": "/vue/claude-sdk-typescript/prebuilt-components/copilot-threads-drawer",
    "name": "Threads Drawer",
    "group": "Basics > Threads"
@@ -66,6 +56,16 @@
    "url": "/vue/claude-sdk-typescript/headless-threads",
    "name": "Headless Threads",
    "group": "Basics > Threads"
+  },
+  {
+   "url": "/vue/claude-sdk-typescript/custom-look-and-feel/slots",
+   "name": "Slots (Subcomponents)",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/vue/claude-sdk-typescript/custom-look-and-feel/headless-ui",
+   "name": "Fully Headless UI",
+   "group": "Basics > Custom Look and Feel"
   },
   {
    "url": "/vue/claude-sdk-typescript/generative-ui/tool-based",
@@ -81,6 +81,11 @@
    "url": "/vue/claude-sdk-typescript/generative-ui/state-rendering",
    "name": "State Rendering",
    "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/vue/claude-sdk-typescript/generative-ui/mcp-apps",
+   "name": "MCP Apps",
+   "group": "Generative UI > Open-ended"
   },
   {
    "url": "/vue/claude-sdk-typescript/shared-state",
@@ -101,11 +106,6 @@
    "url": "/vue/claude-sdk-typescript/shared-state/agent-readonly",
    "name": "Agent Read-Only Context",
    "group": "Interactivity > Shared state"
-  },
-  {
-   "url": "/vue/claude-sdk-typescript/generative-ui/mcp-apps",
-   "name": "MCP Apps",
-   "group": "Generative UI > Open-ended"
   },
   {
    "url": "/vue/claude-sdk-typescript/human-in-the-loop",

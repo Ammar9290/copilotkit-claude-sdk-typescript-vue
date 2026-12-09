@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/vue/claude-sdk-typescript (Vue selected, agent built with the Claude Agent SDK in TypeScript), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/vue` 1.91.0, `@copilotkit/runtime` 1.91.0, `@ag-ui/claude-agent-sdk` 0.0.9, `@anthropic-ai/claude-agent-sdk` 0.3.306, `@ag-ui/client` 1.0.5, `vue` 3.5 · Claude agents on the doc's `claude-sonnet-4-6` (`CLAUDE_MODEL`); the model-router BuiltInAgent on `gpt-6-luna` · Node 24.19.0, npm 11.17.0 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/vue` 1.92.0, `@copilotkit/runtime` 1.92.0, `@ag-ui/claude-agent-sdk` 0.0.9, `@anthropic-ai/claude-agent-sdk` 0.3.306, `@ag-ui/client` 1.0.5, `vue` 3.5 · Claude agents on the doc's `claude-sonnet-4-6` (`CLAUDE_MODEL`); the model-router BuiltInAgent on `gpt-6-luna` · Node 24.19.0, npm 11.17.0 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `vite` and normal use of the page)
 
